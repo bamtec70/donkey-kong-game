@@ -511,7 +511,7 @@
     state.clearTimer = 0;
     state.kongFallY = state.geo.kong.y;
     state.mario.hammerTimer = 0;
-    addScore(state.bonus, 112, 46);
+    addScore(state.bonus, 150, 40);
     if (state.board === 4) {
       global.SFX.playKongFall();
     } else {
@@ -1359,8 +1359,8 @@
       state.clearTimer++;
       if (state.board === 4) {
         // Kong tumbles down on 100m victory
-        if (state.clearTimer > 30 && state.kongFallY < 248) {
-          state.kongFallY = Math.min(248, state.kongFallY + 3.2);
+        if (state.clearTimer > 70 && state.kongFallY < 236) {
+          state.kongFallY = Math.min(236, state.kongFallY + 3.4);
         }
       }
       if (state.clearTimer >= 180) {
@@ -1463,8 +1463,15 @@
     }
 
     // Girders
+    var collapse = (state.mode === "STAGE_CLEAR" && geo.board === 4) ? state.clearTimer : -1;
     for (var gi = 0; gi < geo.girders.length; gi++) {
       var g = geo.girders[gi];
+      if (collapse >= 0) {
+        // supports give way from the bottom girder upward
+        var order = [0, 1, 2, 3, 4];
+        var idx = order.indexOf(g.id);
+        if (idx >= 0 && collapse > 16 + idx * 12) continue;
+      }
       A.drawGirderSegment(ctx, g.x1, g.x2, function(x){ return girderY(g, x); }, g.style, geo.board === 4 ? geo.rivets : null);
     }
 
@@ -1516,23 +1523,69 @@
 
     // Pauline
     var showHelp = (state.mode === "PLAYING" && (state.tick % 160) < 60);
-    A.drawPauline(ctx, geo.pauline.x, geo.pauline.y, state.tick, showHelp);
+    var rescue = (state.mode === "STAGE_CLEAR" && geo.board !== 4);
+    var ct = state.clearTimer;
+    var carried = rescue && ct >= 104;
+    var finale = (state.mode === "STAGE_CLEAR" && geo.board === 4);
+
+    if (finale) {
+      // 100m ending: Pauline comes down to the top girder, then she and Mario reunite
+      if (ct < 120) {
+        A.drawPauline(ctx, geo.pauline.x, geo.pauline.y, state.tick, false);
+      } else if (ct < 145) {
+        A.drawPauline(ctx, geo.pauline.x, geo.pauline.y + (ct - 120) * 1.2, state.tick, false);
+      } else {
+        A.drawPauline(ctx, 100, 86, state.tick, false);
+        if (state.mario) A.drawMario(ctx, { x: 124, y: 86, alive: true, facing: -1, anim: 0 }, state.tick);
+        var hb = Math.floor(ct / 16) % 2 === 0;
+        if (hb) { A.drawHeart(ctx, 104, 60, false); A.drawHeart(ctx, 122, 60, false); }
+      }
+    } else if (!carried) {
+      A.drawPauline(ctx, geo.pauline.x, geo.pauline.y, state.tick, showHelp);
+    }
 
     // Donkey Kong
-    if (state.mode === "STAGE_CLEAR" && geo.board === 4) {
-      A.drawKong(ctx, geo.kong.x, state.kongFallY, "tumble", state.tick, false);
-    } else if (state.mode === "STAGE_CLEAR" && geo.board !== 4 && state.clearTimer > 50) {
-      var climbOff = Math.max(0, state.clearTimer - 50) * 1.1;
-      var cpose = (Math.floor(state.clearTimer / 10) % 2 === 0) ? "climb1" : "climb2";
-      A.drawKong(ctx, 76, 84 - climbOff, cpose, state.tick, false);
+    if (finale) {
+      if (ct < 70) {
+        A.drawKong(ctx, geo.kong.x, geo.kong.y, (Math.floor(ct / 10) % 2 === 0) ? "thumpL" : "thumpR", state.tick, false);
+      } else if (state.kongFallY < 236) {
+        A.drawKong(ctx, geo.kong.x, state.kongFallY, "tumble", state.tick, false);
+      } else {
+        A.drawKong(ctx, geo.kong.x, 240, "tumble", state.tick, false);
+      }
+    } else if (rescue) {
+      var ladX = 76;
+      var kx, ky, pose;
+      var step = (Math.floor(ct / 8) % 2 === 0);
+      if (ct < 18) {
+        kx = geo.kong.x; ky = geo.kong.y; pose = "idle";
+      } else if (ct < 52) {
+        var t1 = (ct - 18) / 34;
+        kx = geo.kong.x + (ladX - geo.kong.x) * t1; ky = geo.kong.y;
+        pose = step ? "walk1" : "walk2";
+        if (ladX < geo.kong.x) pose = step ? "walkL1" : "walkL2";
+      } else if (ct < 104) {
+        var t2 = (ct - 52) / 52;
+        kx = ladX; ky = geo.kong.y - (geo.kong.y - 62) * t2;
+        pose = step ? "climb1" : "climb2";
+      } else if (ct < 122) {
+        kx = ladX; ky = 62; pose = step ? "climb1" : "climb2";
+      } else {
+        var t3 = Math.min(1, (ct - 122) / 52);
+        kx = ladX; ky = 62 - t3 * 70;
+        pose = step ? "climb1" : "climb2";
+      }
+      A.drawKong(ctx, kx, ky, pose, state.tick, false);
+      if (carried && ky > -10) {
+        A.drawPaulineCarried(ctx, kx + 17, ky - 12, state.tick);
+      }
     } else {
       A.drawKong(ctx, geo.kong.x, geo.kong.y, geo.kong.pose, state.tick, false);
     }
 
-    // Stage clear heart
-    if (state.mode === "STAGE_CLEAR") {
-      var broken = (geo.board !== 4 && state.clearTimer > 65);
-      A.drawHeart(ctx, geo.pauline.x + 14, geo.pauline.y - 12, broken);
+    // Stage clear heart (breaks when Kong grabs Pauline)
+    if (rescue) {
+      A.drawHeart(ctx, geo.pauline.x + 14, geo.pauline.y - 12, ct >= 104);
     }
 
     // Enemies
@@ -1554,7 +1607,7 @@
     }
 
     // Mario
-    if (state.mario) A.drawMario(ctx, state.mario, state.tick);
+    if (state.mario && !(state.mode === "STAGE_CLEAR" && state.board === 4 && state.clearTimer >= 145)) A.drawMario(ctx, state.mario, state.tick);
 
     // Floating score popups
     for (var ui = 0; ui < state.popups.length; ui++) {

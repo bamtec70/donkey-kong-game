@@ -399,62 +399,153 @@
     "....TTTTTTTT...........TTTTTTTT......."
   ];
 
+  // Kong climbing the ladder, seen from behind: rounded head with ears, broad shoulders,
+  // long arms gripping the rails, alternating legs. 38x30.
   var KONG_CLIMB1 = [
-    "...SSSS...............................",
-    "..SSFFSS......LLLLLL..................",
-    "..FFFFFF....LLFFFFFFLL................",
-    "..FFFFFF...LFFFFFFFFFFL...............",
-    "...FFFFF..LFFFFFFFFFFFFL..............",
-    "...FFFFFF.FFFFFFFFFFFFFF..............",
-    "....FFFFFFFFFFFFFFFFFFFFLL............",
-    ".....FFFFFFFFFFFFFFFFFFFFFFL..........",
-    "......FFFFFFFFFFFFFFFFFFFFFFL.........",
-    ".......FFFFFFFFFFFFFFFFFFFFFFL........",
-    ".......FFFFFFFFFFFFFFFFFFFFFFFL.......",
-    ".......FFFFFFFDDDFFFFFFFFFFPPLP.......",
-    ".......FFFFFFDDDDDFFFFFFFPPPLPPW......",
-    ".......FFFFFFFDDDFFFFFFFPPPPLPPWW.....",
-    ".......FFFFFFFFFFFFFFFFFPPPPLPPW......",
-    ".......FFFFFFFFFFFFFFFF.BBPPLPP.......",
-    "........FFFFFFFFFFFFFF..BB.FFF........",
-    "........FFFFFFFFFFFFF......FFF........",
-    "........FFFFFFFDFFFFF......SSSS.......",
-    ".......FFFFFFF..FFFFFF......SS........",
-    "......FFFFFFF....FFFFFF...............",
-    ".....FFFFFFF......FFFFFF..............",
-    ".....SSSSSS........FFFFFF.............",
-    ".....TTTTTT........FFFFFF.............",
-    "....................SSSSSS............",
-    "....................TTTTTT............"
+    "................LLLLLLLL..............",
+    "..............LLFFFFFFFFLL............",
+    ".....FFFF....LFFFFFFFFFFFFL....FFFF...",
+    "....FFFFFF..LFFFFFFFFFFFFFFL..FFFFFF..",
+    "....FFFFFF..FFFFFFFFFFFFFFFF..FFFFFF..",
+    "....FFFFFF.FFFFFFFFFFFFFFFFFF.FFFFFF..",
+    "....LFFFFF.FFFFFDDDDDDFFFFFFF.FFFFFL..",
+    ".....LFFFFFFFFFDDDDDDFFFFFFFFFFFFFL...",
+    "......LFFFFFFFFDDDDDDFFFFFFFFFFFFL....",
+    ".......FFFFFFFFFFFFFFFFFFFFFFFFFF.....",
+    ".......FFDFFFFFFFFFFFFFFFFFFFFDFF.....",
+    "......FFFDDFFFFFFFFFFFFFFFFFFDDFFF....",
+    "......FFF.DDFFFFFFFFFFFFFFFFDD.FFF....",
+    "......FFF..DFFFFFFFFFFFFFFFFD..FFF....",
+    "......FFF...FFFFFFFFFFFFFFFF...FFF....",
+    "......FFF...FFDDFFFFFFFFDDFF...FFF....",
+    "......SSF...FFDDFFFFFFFFDDFF...FSS....",
+    "......SSS...FFFFFFFFFFFFFFFF...SSS....",
+    "......SSS...FFFFFFFFFFFFFFFF...SSS....",
+    ".......S....FFFFDDDDDDDDFFFF....S.....",
+    "............FFFDDDDDDDDDDFFF..........",
+    "............FFFDDDDDDDDDDFFF..........",
+    "...........FFFFFDDDDDDDDFFFFF.........",
+    "...........FFFFFF......FFFFFF.........",
+    "...........FFFFFF.......FFFFF.........",
+    "...........FFFFF.........FFFF.........",
+    "..........FFFFFF..........FFFF........",
+    "..........SSSSSS..........SSSS........",
+    "..........SSSSSS..........SSSS........",
+    "..........TTTTTT..........TTTT........"
+  ];
+  var KONG_CLIMB2 = [
+    "................LLLLLLLL..............",
+    "..............LLFFFFFFFFLL............",
+    "...FFFF......LFFFFFFFFFFFFL......FFFF.",
+    "..FFFFFF....LFFFFFFFFFFFFFFL....FFFFFF",
+    "..FFFFFF....FFFFFFFFFFFFFFFF....FFFFFF",
+    "..FFFFFF...FFFFFFFFFFFFFFFFFF...FFFFFF",
+    "..LFFFFF...FFFFFDDDDDDFFFFFFF...FFFFFL",
+    "...LFFFFFFFFFFFDDDDDDFFFFFFFFFFFFFL...",
+    "....LFFFFFFFFFFDDDDDDFFFFFFFFFFFFL....",
+    ".....FFFFFFFFFFFFFFFFFFFFFFFFFFFF.....",
+    ".....FFDFFFFFFFFFFFFFFFFFFFFFFDFF.....",
+    "....FFFDDFFFFFFFFFFFFFFFFFFFFDDFFF....",
+    "....FFF.DDFFFFFFFFFFFFFFFFFFDD.FFF....",
+    "....FFF..DFFFFFFFFFFFFFFFFFFD..FFF....",
+    "....FFF...FFFFFFFFFFFFFFFFFF...FFF....",
+    "....FFF...FFDDFFFFFFFFDDFFFF...FFF....",
+    "....FSS...FFDDFFFFFFFFDDFFFF...FSS....",
+    "....SSS...FFFFFFFFFFFFFFFFFF...SSS....",
+    "....SSS...FFFFFFFFFFFFFFFFFF...SSS....",
+    ".....S....FFFFDDDDDDDDDDFFFF....S.....",
+    "..........FFFDDDDDDDDDDDDFFF..........",
+    "..........FFFDDDDDDDDDDDDFFF..........",
+    ".........FFFFFDDDDDDDDDDFFFFF.........",
+    ".........FFFFFF......FFFFFF...........",
+    ".........FFFFF.......FFFFFF...........",
+    ".........FFFF.........FFFFF...........",
+    ".........FFFF..........FFFFFF.........",
+    ".........SSSS..........SSSSSS.........",
+    ".........SSSS..........SSSSSS.........",
+    ".........TTTT..........TTTTTT........."
+  ];
+  // Pauline held sideways under Kong's right arm while he carries her up (head at right). 20x12.
+  var PAULINE_CARRIED = [
+    "..........PPPPPP....OOOO....",
+    ".PPPPPPPPPPPPPPPPP.OOOOOO...",
+    "PPPPPPPPPPPPPPPPPPPOOWWWWO..",
+    "PLPPPPPPPPPPPPPPPPPWWWKWWW..",
+    "PLPPPPPPPPPPPPPPPPWWWWWWWW..",
+    "PLPPPPPPPPPPPPPPPPPWWWWWW...",
+    "PPPPPPPPPPPPPPPPPPPOOWWWOO..",
+    ".PPPPPPPPPPPPPPPPP..OOOOOO..",
+    "..PPPPPPPPPPPPPPP....OOOOO..",
+    "....BBBB....BBBB......OOO...",
+    "....BBBB....BBBB............",
+    "............................"
   ];
 
-  var KONG_CLIMB2 = [
-    "......................................",
-    "..............LLLLLL......SSSS........",
-    "............LLFFFFFFLL...SSFFSS.......",
-    "...........LFFFFFFFFFFL..FFFFFF.......",
-    "..........LFFFFFFFFFFFFL.FFFFFF.......",
-    "..........FFFFFFFFFFFFFF.FFFFF........",
-    "........LLFFFFFFFFFFFFFFFFFFFF........",
-    "......LLFFFFFFFFFFFFFFFFFFFFF.........",
-    ".....LFFFFFFFFFFFFFFFFFFFFFF..........",
-    "....LFFFFFFFFFFFFFFFFFFFFFF...........",
-    "...LFFFFFFFFFFFFFFFFFFFFFFF...........",
-    "...FFFFFFFFFFFFFFFFFFFFFFFPPLP........",
-    "...FFFFFFFDDDDDFFFFFFFFFFPPPLPPW......",
-    "...FFFFFFFFDDDFFFFFFFFFFPPPPLPPWW.....",
-    "...FFFFFFFFFFFFFFFFFFFFFPPPPLPPW......",
-    "....FFFFFFFFFFFFFFFFFFF.BBPPLPP.......",
-    "....FFFF.FFFFFFFFFFFFF..BB............",
-    "....SSSS..FFFFFFFFFFF.................",
-    ".....SS...FFFFFFFDFFFF................",
-    "..........FFFFFF..FFFFFF..............",
-    ".........FFFFFF....FFFFFF.............",
-    "........FFFFFF......FFFFFF............",
-    "........FFFFFF......SSSSSS............",
-    "........FFFFFF......TTTTTT............",
-    "........SSSSSS........................",
-    "........TTTTTT........................"
+
+  // Kong walking on all fours toward the ladder (side view, facing right), 2 frames. 38x30.
+  var KONG_WALK1 = [
+    "..........................LLLLLL......",
+    "........................LLFFFFFFLL....",
+    ".......................LFFSSSSSSFFL...",
+    "......................LFFSWSKKWSWFFL..",
+    "......................FFSSWKKKKWSSFF..",
+    "......................FFSSSSSSSSSSFF..",
+    "......................FFSSKKKKKKSSFF..",
+    "....................LLFFSSTTTTTTSSFFL.",
+    "..........LLLLLL...LLFFFFFSSSSSSFFFFFL",
+    ".......LLLFFFFFFLLLLFFFFFFSSSSSSFFFFFF",
+    ".....LLFFFFFFFFFFFFFFFFFFFSSSTTSSFFFFF",
+    "....LFFFFFFFFFFFFFFFFFFFFFFSSTTSSFFFFF",
+    "...LFFFFFFDFFFFFFFFFFFFFFFFSSSSSSFFFFF",
+    "..LFFFFFFDDFFFFFFFFFFFFFFFFSSSSSSFFFF.",
+    "..FFFFFFDDDFFFFFFFFFFFFFFFFSSSSSSFFF..",
+    ".LFFFFFFDDFFFFFFFFFFFFFFFFFFSSSSSFF...",
+    ".FFFFFFFDFFFFFFFFFFFFFFFFFFFSSSSSFF...",
+    ".FFFFFF.FFFFFFFFFFFFFFFFFFFF.SSSFF....",
+    ".FFFFFF..DFFFFFFFFFFFFFFFFD...FFF.....",
+    "..FFFFF...DFFFFFFFFFFFFFFD............",
+    "..FFFFF....FFFFFFFFFFFFFF.....FFFF....",
+    "..SSFFF....FFFFFFFDFFFFFF....FFFFFF...",
+    "..SSSS.....FFFFFFF.FFFFFF...FFFFFF....",
+    "...SS.....FFFFFFF...FFFFFF..FFFFF.....",
+    "..........FFFFFFF....FFFFFF.FFFFF.....",
+    ".........FFFFFFF......FFFFFF.SSSS.....",
+    "........FFFFFFF........FFFFFF.SSSS....",
+    ".......SSSSSSSD.........DSSSSSSSS.....",
+    "......SSKSSKSS...........SSKSSKSS.....",
+    "......TTTTTTTT...........TTTTTTTT....."
+  ];
+  var KONG_WALK2 = [
+    "..........................LLLLLL......",
+    "........................LLFFFFFFLL....",
+    ".......................LFFSSSSSSFFL...",
+    "......................LFFSWSKKWSWFFL..",
+    "......................FFSSWKKKKWSSFF..",
+    "......................FFSSSSSSSSSSFF..",
+    "......................FFSSKKKKKKSSFF..",
+    "....................LLFFSSTTTTTTSSFFL.",
+    "..........LLLLLL...LLFFFFFSSSSSSFFFFFL",
+    ".......LLLFFFFFFLLLLFFFFFFSSSSSSFFFFFF",
+    ".....LLFFFFFFFFFFFFFFFFFFFSSSTTSSFFFFF",
+    "....LFFFFFFFFFFFFFFFFFFFFFFSSTTSSFFFFF",
+    "...LFFFFFFDFFFFFFFFFFFFFFFFSSSSSSFFFFF",
+    "..LFFFFFFDDFFFFFFFFFFFFFFFFSSSSSSFFFF.",
+    "..FFFFFFDDDFFFFFFFFFFFFFFFFSSSSSSFFF..",
+    ".LFFFFFFDDFFFFFFFFFFFFFFFFFFSSSSSFF...",
+    ".FFFFFFFDFFFFFFFFFFFFFFFFFFFSSSSSFF...",
+    ".FFFFFF.FFFFFFFFFFFFFFFFFFFF.SSSFF....",
+    ".FFFFFF..DFFFFFFFFFFFFFFFFD...FFF.....",
+    "..FFFFF...DFFFFFFFFFFFFFFD............",
+    "..FFFF.....FFFFFFFFFFFFFF....FFFFF....",
+    "...FFF.....FFFFFFFDFFFFFF...FFFFFF....",
+    "....FF.....FFFFFFF.FFFFFF..FFFFFF.....",
+    "..........FFFFFFF...FFFFFF.FFFFF......",
+    "..........FFFFFFF....FFFFFF.SSSS......",
+    ".........FFFFFFF......FFFFFFSSSS......",
+    ".........FFFFFFF.......FFFFFF.........",
+    "........SSSSSSSD........DSSSSSSS......",
+    ".......SSKSSKSS..........SSKSSKSS.....",
+    ".......TTTTTTTT..........TTTTTTTT....."
   ];
 
   var P_KONG_MINI = {
@@ -671,7 +762,11 @@
       ctx.restore();
       return;
     }
-    if (pose === "thumpL") {
+    if (pose === "walk1" || pose === "walk2") {
+      drawGrid(ctx, pose === "walk1" ? KONG_WALK1 : KONG_WALK2, P_KONG, cx - 19, by - 30, false);
+    } else if (pose === "walkL1" || pose === "walkL2") {
+      drawGrid(ctx, pose === "walkL1" ? KONG_WALK1 : KONG_WALK2, P_KONG, cx - 19, by - 30, true);
+    } else if (pose === "thumpL") {
       drawGrid(ctx, KONG_THUMPL, P_KONG, cx - 19, by - 30, false);
     } else if (pose === "thumpR") {
       drawGrid(ctx, KONG_THUMPL, P_KONG, cx - 19, by - 30, true);
@@ -1001,6 +1096,10 @@
     drawMario: drawMario,
     drawKong: drawKong,
     drawPauline: drawPauline,
+    drawPaulineCarried: function(ctx, x, y, tick){
+      var bob = (Math.floor(tick / 8) % 2);
+      drawGrid(ctx, PAULINE_CARRIED, P_PAULINE, Math.round(x) - 14, Math.round(y) - 6 + bob, false);
+    },
     drawHeart: drawHeart,
     drawBarrel: drawBarrel,
     drawStackedBarrels: drawStackedBarrels,
