@@ -1431,7 +1431,8 @@
     }
 
     // 100m cyan support struts under Pauline's platform
-    if (geo.board === 4) {
+    var collapseNow = (state.mode === "STAGE_CLEAR" && geo.board === 4) ? state.clearTimer : -1;
+    if (geo.board === 4 && !(collapseNow > 16 + 4 * 12)) {
       ctx.fillStyle = "#40e8ff";
       ctx.fillRect(68, 64, 3, 24);
       ctx.fillRect(152, 64, 3, 24);
@@ -1451,9 +1452,17 @@
       }
     }
 
-    // Ladders
+    // Ladders. On the 100m ending a ladder falls away with the girder under its foot.
+    var collapseL = (state.mode === "STAGE_CLEAR" && geo.board === 4) ? state.clearTimer : -1;
     for (var li = 0; li < geo.ladders.length; li++) {
       var L = geo.ladders[li];
+      if (collapseL >= 0) {
+        var foot = -1;
+        for (var gk = 0; gk < geo.girders.length; gk++) {
+          if (Math.abs(geo.girders[gk].y1 - L.yBot) <= 3) foot = geo.girders[gk].id;
+        }
+        if (foot >= 0 && foot <= 4 && collapseL > 16 + foot * 12) continue;
+      }
       if (L.retractable && !L.active) {
         // Draw retracted stub at top
         A.drawLadder(ctx, L.x, L.yTop, L.yTop + 12, L.color, false);
@@ -1496,6 +1505,13 @@
     // 100m Rivets
     if (geo.board === 4) {
       for (var ri = 0; ri < geo.rivets.length; ri++) {
+        if (collapseL >= 0) {
+          var rg = -1;
+          for (var gj = 0; gj < geo.girders.length; gj++) {
+            if (Math.abs(geo.girders[gj].y1 - geo.rivets[ri].y) <= 3) rg = geo.girders[gj].id;
+          }
+          if (rg >= 0 && rg <= 4 && collapseL > 16 + rg * 12) continue;
+        }
         if (geo.rivets[ri].present) A.drawRivet(ctx, geo.rivets[ri].x, geo.rivets[ri].y);
       }
     }
@@ -1510,15 +1526,31 @@
       A.drawOilDrum(ctx, geo.oilDrum.x, geo.oilDrum.y, geo.oilDrum.lit, state.tick);
     }
 
+    function goneWithGirder(y){
+      if (collapseL < 0) return false;
+      // props hang from the girder above them; find the closest girder at or above the prop
+      var best = -1, bestD = 1e9;
+      for (var q2 = 0; q2 < geo.girders.length; q2++) {
+        var d2 = y - geo.girders[q2].y1;
+        if (d2 >= -2 && d2 < bestD) { bestD = d2; best = geo.girders[q2].id; }
+      }
+      if (best >= 0 && best <= 4 && collapseL > 16 + best * 12) return true;
+      for (var q = 0; q < geo.girders.length; q++) {
+        var gg = geo.girders[q];
+        if (gg.id <= 4 && Math.abs(gg.y1 - y) <= 4 && collapseL > 16 + gg.id * 12) return true;
+      }
+      return false;
+    }
+
     // Hammers
     for (var hi = 0; hi < geo.hammers.length; hi++) {
-      if (geo.hammers[hi].active) A.drawHammerPickup(ctx, geo.hammers[hi].x, geo.hammers[hi].y);
+      if (geo.hammers[hi].active && !goneWithGirder(geo.hammers[hi].y)) A.drawHammerPickup(ctx, geo.hammers[hi].x, geo.hammers[hi].y);
     }
 
     // Bonus prizes
     for (var pri = 0; pri < geo.prizes.length; pri++) {
       var pr = geo.prizes[pri];
-      if (pr.active) A.drawPrize(ctx, pr.x, pr.y, pr.kind);
+      if (pr.active && !goneWithGirder(pr.y)) A.drawPrize(ctx, pr.x, pr.y, pr.kind);
     }
 
     // Pauline
@@ -1533,12 +1565,14 @@
       if (ct < 120) {
         A.drawPauline(ctx, geo.pauline.x, geo.pauline.y, state.tick, false);
       } else if (ct < 145) {
-        A.drawPauline(ctx, geo.pauline.x, geo.pauline.y + (ct - 120) * 1.2, state.tick, false);
+        // descend from her platform down onto the top girder
+        A.drawPauline(ctx, geo.pauline.x, geo.pauline.y, state.tick, false);
       } else {
-        A.drawPauline(ctx, 100, 86, state.tick, false);
-        if (state.mario) A.drawMario(ctx, { x: 124, y: 86, alive: true, facing: -1, anim: 0 }, state.tick);
+        // Stand on the top girder (surface y=56), not floating below it
+        A.drawPauline(ctx, 100, 56, state.tick, false);
+        if (state.mario) A.drawMario(ctx, { x: 124, y: 56, alive: true, facing: -1, anim: 0 }, state.tick);
         var hb = Math.floor(ct / 16) % 2 === 0;
-        if (hb) { A.drawHeart(ctx, 104, 60, false); A.drawHeart(ctx, 122, 60, false); }
+        if (hb) { A.drawHeart(ctx, 104, 30, false); A.drawHeart(ctx, 122, 30, false); }
       }
     } else if (!carried) {
       A.drawPauline(ctx, geo.pauline.x, geo.pauline.y, state.tick, showHelp);
@@ -1577,7 +1611,7 @@
       }
       A.drawKong(ctx, kx, ky, pose, state.tick, false);
       if (carried && ky > -10) {
-        A.drawPaulineCarried(ctx, kx + 17, ky - 12, state.tick);
+        A.drawPaulineCarried(ctx, kx + 24, ky - 16, state.tick);
       }
     } else {
       A.drawKong(ctx, geo.kong.x, geo.kong.y, geo.kong.pose, state.tick, false);
@@ -1596,6 +1630,7 @@
     var vuln = state.mario && state.mario.hammerTimer > 0;
     for (var fi = 0; fi < state.fireballs.length; fi++) {
       var f = state.fireballs[fi];
+      if (collapseL >= 0 && goneWithGirder(f.y)) continue;
       A.drawFireball(ctx, f.x, f.y, vuln, state.tick, f.dir);
     }
     for (var pii = 0; pii < state.pies.length; pii++) {
@@ -1685,6 +1720,7 @@
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, W, H);
     var A = global.ART;
+    if (A.drawBackdrop) A.drawBackdrop(ctx, state.tick);
 
     if (state.mode === "ATTRACT_TITLE") {
       A.drawHud(ctx, { score: state.score, highScore: state.highScore, level: 0, lives: 1, board: 1, bonus: 0, showBonus: false });
