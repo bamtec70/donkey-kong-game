@@ -334,19 +334,30 @@
     "..BBB.....BBB..."
   ];
   // Carried sideways, head to the right, hair flowing, arms dangling. 30x13.
+  // Carried sideways over the ape shoulder: hair, face, arms, flared dress, legs.
+  // Carried sideways: hair, face, arms, flared dress, two legs.
+  // Carried sideways: hair, face, arm, flared dress, two legs.
   var PAULINE_CARRIED = [
-    "........................OOOOOOO........",
-    "..PPPP...............OOOhOOOOOOOO......",
-    ".PlPPPPP............OOhOOWWWWWWOOo.....",
-    ".PlPPPPPPP..........OhOOWEWWWWWWOOo....",
-    "..PlPPPPPPPP........oOOWWWWWWWWWWOo....",
-    "...PPPPPPPPPPP......oOOWWWwRWWWWWOo....",
-    "....pPPPPPPPPPP.....oOOWWWWWWWWWOo.....",
-    ".....pPPPPPPPPPP.....ooOWWWWWWOo.......",
-    "......PPPPPPPPPPP.....oooOOOOoo........",
-    ".......BBBB..BBBB.......oooooo.........",
-    ".......bBBb..bBBb......................",
-    "........WW....WW......................."
+    "..................................OOOOOO....",
+    "................................OOhOOOOOO...",
+    "...............................OhOOOOOOOOo..",
+    "..............................OhOOWWWWWWOo..",
+    ".............................OOOOWEWWEWWOo..",
+    "................PPPPPPPPPPPOOOOWWWWWWWWWOo..",
+    "...............PlPPPPPPPPPPPoOO.WWwRWwWWOo..",
+    "..............PlPPPPPPPPPPPP.oO..WWWWWWWOo..",
+    "..BB.........PlPPPPPPPPPPPPPP.wWWWWWWWWw....",
+    "..bBB.WWWWWWPlPPPPPPPPPPPPPPP..WWWWWWWW.....",
+    "..BB..WWWWWWFFFFFFFFFFFFFFFFF...WWWW........",
+    "...BB.wWWWWW.pPPPPPPPPPPPPPPp....WWW........",
+    "...bBB.WWWW...PPPPPPPPPPPPPP......WW........",
+    "....BB..WW.....PPPPPPPPPPP.........W........",
+    ".................PPPPPPPP...................",
+    "..................PPPPPP....................",
+    "...................WW.......................",
+    "...................WW.......................",
+    "..................wWW.......................",
+    "..................WW........................"
   ];
 
   // ---------------- APE ----------------
@@ -359,10 +370,10 @@
     G:"#fff4d8"                                          // teeth
   };
   var KONG_IDLE = [
-    "...............HHHHHHH................",
-    ".............HHLLLLLLLLH..............",
-    "............HLLFFFFFFFFFL.............",
-    "...........LLFFSSSSSSSSFFL............",
+    "..........FF...HHHHHHH...FF...........",
+    ".........FTTF.HHLLLLLLLLH.FTTF........",
+    ".........FTTFLLFFFFFFFFFLFTTF.........",
+    "..........FFLLFFSSSSSSSSFFLFF.........",
     "..........LLFFSSWWESSEWWSSFF..........",
     "..........LFFFSSEEESSEEEESSFF.........",
     "..........LFFFSSSSSSSSSSSSFFF.........",
@@ -393,10 +404,10 @@
     "......TTTTTTTTTTTT.....TTTTTTTTTTTT..."
   ];
   var KONG_THUMPL = [
-    "...SSSS.........HHHHHHH...............",
-    "..SSFFSS......HHLLLLLLLLH.............",
-    ".SSFFFFSS....HLLFFFFFFFFFL............",
-    ".FFFFFFFF...LLFFSSSSSSSSFFL...........",
+    "...SSSS......FF.HHHHHHH...FF..........",
+    "..SSFFSS....FTTFHHLLLLLLLLHFTTF.......",
+    ".SSFFFFSS...FTTFHLLFFFFFFFFFLFTT......",
+    ".FFFFFFFF....FFLLFFSSSSSSSSFFLFF......",
     ".FFFFFFFF...LLFFSSEESSEESSFF..........",
     ".FFFFFFFF...LFFFSSSSSSSSSSFFF.........",
     "..FFFFFF....LFFFSSWWESSEWWSSFF........",
@@ -427,10 +438,10 @@
     "......TTTTTTTTTTTT.....TTTTTTTTTTTT..."
   ];
   var KONG_ROAR = [
-    "...............HHHHHHH................",
-    ".............HHLLLLLLLLH..............",
-    "............HLLFFFFFFFFFL.............",
-    "...........LLFFSSSSSSSSFFL............",
+    "..........FF...HHHHHHH...FF...........",
+    ".........FTTF.HHLLLLLLLLH.FTTF........",
+    ".........FTTFLLFFFFFFFFFLFTTF.........",
+    "..........FFLLFFSSSSSSSSFFLFF.........",
     "..........LLFFSSWWESSEWWSSFF..........",
     "..........LFFFSSEEESSEEEESSFF.........",
     "..........LFFFSSSSSSSSSSSSFFF.........",
@@ -462,8 +473,8 @@
   ];
   // Back view climbing, arms on the rails, legs alternating. 38x32.
   var KONG_CLIMB1 = [
-    "................HHHHHHHH..............",
-    "..............HHLLLLLLLLHH............",
+    "..........FF....HHHHHHHH....FF........",
+    ".........FDDFFHHLLLLLLLLHHFFDDF.......",
     ".....FFFF....HLLFFFFFFFFLLH....FFFF...",
     "....FFFFFF..HLLFFFFFFFFFFLLH..FFFFFF..",
     "....FLFFFF..LLFFFFFFFFFFFFLL..FFFFLF..",
@@ -496,8 +507,8 @@
     "......................................"
   ];
   var KONG_CLIMB2 = [
-    "................HHHHHHHH..............",
-    "..............HHLLLLLLLLHH............",
+    "..........FF....HHHHHHHH....FF........",
+    ".........FDDFFHHLLLLLLLLHHFFDDF.......",
     "...FFFF......HLLFFFFFFFFLLH......FFFF.",
     "..FFFFFF....HLLFFFFFFFFFFLLH....FFFFFF",
     "..FLFFFF....LLFFFFFFFFFFFFLL....FFFFLF",
@@ -531,9 +542,10 @@
   ];
   // Side view knuckle-walk to the right, two frames. 38x32.
   var KONG_WALK1 = [
-    "..........................HHHHHHH.....",
-    "........................HHLLLLLLLLH...",
-    ".......................HLLFFFFFFFFFL..",
+    ".......................FF.HHHHHHH.FF..",
+    "......................FTTFHLLLLLLHFTTF",
+    "......................FTTFHFFFFFFFFFLF",
+
     "......................LLFFSSSSSSSSFFL.",
     "......................LLFFSSWWESSEWWSS",
     "......................LFFFSSEEESSEEEES",
@@ -565,9 +577,10 @@
     "......................................"
   ];
   var KONG_WALK2 = [
-    "..........................HHHHHHH.....",
-    "........................HHLLLLLLLLH...",
-    ".......................HLLFFFFFFFFFL..",
+    ".......................FF.HHHHHHH.FF..",
+    "......................FTTFHLLLLLLHFTTF",
+    "......................FTTFHFFFFFFFFFLF",
+
     "......................LLFFSSSSSSSSFFL.",
     "......................LLFFSSWWESSEWWSS",
     "......................LFFFSSEEESSEEEES",
@@ -1155,44 +1168,125 @@
     }
   }
 
-  function drawBackdrop(ctx, tick){
-    // faint steel girders and rivets behind the play area
-    for (var y = 32; y < 256; y += 28) {
-      R(ctx, 0, y, 224, 1, "#070b18");
-    }
-    for (var x = 6; x < 224; x += 28) {
-      R(ctx, x, 32, 1, 224, "#060a14");
-    }
-    for (var yy = 32; yy < 256; yy += 28) {
-      for (var xx = 6; xx < 224; xx += 28) P(ctx, xx, yy, "#101830");
+  function drawBackdrop(ctx, tick, board){
+    board = board || 1;
+    // subdued construction-site scenery, different for each stage
+    if (board === 1) {
+      // night sky over a steel frame under construction
+      for (var y = 32; y < 256; y++) {
+        var k = (y - 32) / 224;
+        var rr = Math.round(6 + k * 10), gg = Math.round(8 + k * 6), bb = Math.round(22 + k * 8);
+        R(ctx, 0, y, 224, 1, "rgb(" + rr + "," + gg + "," + bb + ")");
+      }
+      var stars = [[12,40],[48,36],[90,44],[150,38],[200,46],[30,70],[180,66],[70,58],[120,74],[210,90]];
+      for (var i = 0; i < stars.length; i++) P(ctx, stars[i][0], stars[i][1], (Math.floor(tick / 20) + i) % 5 ? "#3a4468" : "#8a94c0");
+      // distant skyline
+      var blds = [[0,150,28],[30,132,22],[54,160,18],[150,140,26],[178,124,20],[200,152,24]];
+      for (var b = 0; b < blds.length; b++) {
+        var bx = blds[b][0], by = blds[b][1], bw = blds[b][2];
+        R(ctx, bx, by, bw, 256 - by, "#0c1024");
+        for (var wy = by + 4; wy < 250; wy += 8) for (var wx = bx + 3; wx < bx + bw - 3; wx += 6) P(ctx, wx, wy, ((wx + wy) % 3) ? "#1c2444" : "#3a3420");
+      }
+      // scaffold uprights and cross braces
+      for (var sx = 8; sx < 224; sx += 52) {
+        R(ctx, sx, 36, 2, 220, "#141a30");
+        R(ctx, sx + 1, 36, 1, 220, "#1c2440");
+      }
+      for (var sy = 60; sy < 256; sy += 48) {
+        for (var x = 8; x < 216; x += 52) {
+          for (var t = 0; t < 48; t += 2) {
+            P(ctx, x + t, sy + Math.round(t * 0.6), "#161c34");
+            P(ctx, x + t, sy + 30 - Math.round(t * 0.6), "#12182c");
+          }
+        }
+      }
+    } else if (board === 2) {
+      // factory interior: brick wall, pipes, windows
+      R(ctx, 0, 32, 224, 224, "#120c0c");
+      for (var by2 = 36; by2 < 256; by2 += 7) {
+        R(ctx, 0, by2, 224, 1, "#1c1210");
+        var off = ((by2 / 7) % 2) ? 0 : 6;
+        for (var bx2 = off; bx2 < 224; bx2 += 12) R(ctx, bx2, by2, 1, 6, "#1a100e");
+      }
+      // pipes
+      R(ctx, 0, 44, 224, 3, "#1a2230");
+      R(ctx, 0, 44, 224, 1, "#263244");
+      R(ctx, 18, 44, 3, 200, "#1a2230");
+      R(ctx, 204, 44, 3, 200, "#1a2230");
+      // round windows
+      var wins = [[60,70],[164,70],[112,150]];
+      for (var w = 0; w < wins.length; w++) {
+        var cx = wins[w][0], cy = wins[w][1];
+        R(ctx, cx - 8, cy - 6, 16, 12, "#1a2030");
+        R(ctx, cx - 6, cy - 8, 12, 16, "#1a2030");
+        R(ctx, cx - 6, cy - 5, 12, 10, "#101828");
+        R(ctx, cx - 1, cy - 6, 1, 12, "#222c40");
+        R(ctx, cx - 6, cy - 1, 12, 1, "#222c40");
+      }
+    } else if (board === 3) {
+      // elevator tower: concrete panels and cable runs
+      R(ctx, 0, 32, 224, 224, "#0e0c12");
+      for (var py = 36; py < 256; py += 24) {
+        R(ctx, 0, py, 224, 1, "#18141e");
+        for (var px = 0; px < 224; px += 32) R(ctx, px, py, 1, 24, "#16121c");
+      }
+      for (var cx2 = 44; cx2 <= 108; cx2 += 64) {
+        R(ctx, cx2 - 12, 34, 1, 220, "#1a1622");
+        R(ctx, cx2 + 12, 34, 1, 220, "#1a1622");
+      }
+      // warning lamps
+      for (var lx = 16; lx < 224; lx += 64) {
+        var on = (Math.floor(tick / 18) + lx) % 2 === 0;
+        R(ctx, lx, 40, 3, 3, on ? "#5a3010" : "#2a1c10");
+      }
+    } else {
+      // rivet stage: blue steel plates
+      R(ctx, 0, 32, 224, 224, "#080c18");
+      for (var ry = 40; ry < 256; ry += 32) {
+        R(ctx, 0, ry, 224, 1, "#10182c");
+        for (var rx = 8; rx < 224; rx += 16) {
+          P(ctx, rx, ry + 3, "#182444");
+          P(ctx, rx, ry + 28, "#182444");
+        }
+      }
+      for (var rx2 = 16; rx2 < 224; rx2 += 48) R(ctx, rx2, 32, 1, 224, "#0e1426");
     }
   }
 
   function drawTitleLogo(ctx, tick){
-    drawBackdrop(ctx, tick);
-    // marquee frame with bulbs
-    R(ctx, 10, 36, 204, 58, "#05081c");
-    R(ctx, 12, 38, 200, 54, "#14206a");
-    R(ctx, 14, 40, 196, 50, "#0c1448");
+    drawBackdrop(ctx, tick, 1);
+    // construction girders framing the scene
+    drawGirderSegment(ctx, 0, 224, function(){ return 150; }, "red", null);
+    drawGirderSegment(ctx, 0, 224, function(){ return 236; }, "red", null);
+    drawLadder(ctx, 28, 150, 236, "#40e8ff", false);
+    drawLadder(ctx, 196, 150, 236, "#40e8ff", false);
+    drawLadder(ctx, 76, 96, 150, "#40e8ff", false);
+    drawLadder(ctx, 148, 96, 150, "#40e8ff", false);
+
+    // marquee
+    R(ctx, 10, 34, 204, 58, "#05081c");
+    R(ctx, 12, 36, 200, 54, "#14206a");
+    R(ctx, 14, 38, 196, 50, "#0c1448");
     ctx.strokeStyle = "#48e8ff"; ctx.lineWidth = 2;
-    ctx.strokeRect(12, 38, 200, 54);
+    ctx.strokeRect(12, 36, 200, 54);
     ctx.strokeStyle = "#ff4a78"; ctx.lineWidth = 1;
-    ctx.strokeRect(16.5, 42.5, 191, 45);
+    ctx.strokeRect(16.5, 40.5, 191, 45);
     for (var i = 0; i < 16; i++) {
       var on = ((Math.floor(tick / 8) + i) % 3) !== 0;
       var bx = 16 + i * 12;
-      P(ctx, bx, 39, on ? "#ffe680" : "#6a5a20");
-      P(ctx, bx, 90, on ? "#ffe680" : "#6a5a20");
+      P(ctx, bx, 37, on ? "#ffe680" : "#6a5a20");
+      P(ctx, bx, 88, on ? "#ffe680" : "#6a5a20");
     }
-    shadowCentered(ctx, "DONKEY", 48, "#ffd23a", "#8a2a08", 2);
-    shadowCentered(ctx, "KONG", 68, "#ffffff", "#1850a0", 2);
+    shadowCentered(ctx, "DONKEY", 46, "#ffd23a", "#8a2a08", 2);
+    shadowCentered(ctx, "KONG", 66, "#ffffff", "#1850a0", 2);
 
-    // barrels beside the ape
-    drawStackedBarrels(ctx, 18, 136);
-    drawOilDrum(ctx, 196, 136, true, tick);
+    drawStackedBarrels(ctx, 6, 150);
+    drawOilDrum(ctx, 206, 150, true, tick);
+    drawPauline(ctx, 112, 146, tick, true);
 
     var pose = (Math.floor(tick / 20) % 2 === 0) ? "thumpL" : "thumpR";
-    drawKong(ctx, 112, 138, pose, tick, false);
+    drawKong(ctx, 112, 236, pose, tick, false);
+    drawMario(ctx, { x: 48, y: 236, alive: true, facing: 1, anim: tick, moving: false }, tick);
   }
 
   global.ART = {

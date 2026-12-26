@@ -1611,7 +1611,7 @@
       }
       A.drawKong(ctx, kx, ky, pose, state.tick, false);
       if (carried && ky > -10) {
-        A.drawPaulineCarried(ctx, kx + 24, ky - 16, state.tick);
+        A.drawPaulineCarried(ctx, kx + 16, ky - 18, state.tick);
       }
     } else {
       A.drawKong(ctx, geo.kong.x, geo.kong.y, geo.kong.pose, state.tick, false);
@@ -1700,6 +1700,9 @@
       pose = (Math.floor(state.modeTimer / 14) % 2 === 0) ? "thumpL" : "thumpR";
     }
     A.drawKong(ctx, state.teaserKongX, state.teaserKongY, pose, state.tick, false);
+    if (state.modeTimer < 300) {
+      A.drawPaulineCarried(ctx, state.teaserKongX + 16, state.teaserKongY - 18, state.tick);
+    }
     ctx.restore();
   }
 
@@ -1720,18 +1723,23 @@
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, W, H);
     var A = global.ART;
-    if (A.drawBackdrop) A.drawBackdrop(ctx, state.tick);
+    if (A.drawBackdrop) {
+      var bgBoard = state.board || 1;
+      if (state.mode === "ATTRACT_TITLE" || state.mode === "ATTRACT_SCORES" || state.mode === "GAME_OVER") bgBoard = 1;
+      if (state.mode === "TEASER") bgBoard = 1;
+      A.drawBackdrop(ctx, state.tick, bgBoard);
+    }
 
     if (state.mode === "ATTRACT_TITLE") {
       A.drawHud(ctx, { score: state.score, highScore: state.highScore, level: 0, lives: 1, board: 1, bonus: 0, showBonus: false });
       A.drawTitleLogo(ctx, state.tick);
       if (Math.floor(state.tick / 25) % 2 === 0) {
-        A.drawTextCentered(ctx, "PRESS START OR ENTER", 158, "#40e8ff", 1);
+        A.drawTextCentered(ctx, "PRESS START OR ENTER", 159, "#40e8ff", 1);
       }
-      A.drawTextCentered(ctx, "1 PLAYER  -  3 LIVES", 180, "#ffffff", 1);
-      A.drawTextCentered(ctx, "EXTRA LIFE AT 7000 PTS", 196, "#ffd820", 1);
-      A.drawTextCentered(ctx, "US SET 1  -  ALL 4 STAGES", 216, "#ff58d0", 1);
-      A.drawTextCentered(ctx, "CREDIT 01", 238, "#40ff40", 1);
+      A.drawTextCentered(ctx, "1 PLAYER  -  3 LIVES", 168, "#ffffff", 1);
+      A.drawTextCentered(ctx, "EXTRA LIFE AT 7000 PTS", 179, "#ffd820", 1);
+      A.drawTextCentered(ctx, "US SET 1  -  ALL 4 STAGES", 190, "#ff58d0", 1);
+      A.drawTextCentered(ctx, "CREDIT 01", 246, "#40ff40", 1);
       return;
     }
 
