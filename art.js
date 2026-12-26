@@ -1,4 +1,5 @@
-// Original hand-drawn pixel art renderer for Donkey Kong remake (224x256 native)
+// Tight hand-drawn pixel-matrix art renderer for Donkey Kong remake (224x256 native)
+// 100% original pixel matrices, zero ripped ROM data
 (function(global){
   "use strict";
 
@@ -91,335 +92,616 @@
     }
   }
 
-  // Palettes
+  // ==================== MARIO (16x16 crisp arcade Jumpman) ====================
   var P_MARIO = {
-    R:"#ff2838", // cap & shirt
-    B:"#2850ff", // overalls
-    S:"#fcbcb0", // skin
-    H:"#883000", // hair/mustache/boots
-    Y:"#ffd840"  // buttons
+    R:"#ff2030", // cap & overalls (1981 Jumpman red)
+    B:"#2048ff", // shirt (1981 Jumpman blue)
+    S:"#ffd0a8", // skin
+    H:"#782800", // hair, mustache, boots
+    Y:"#ffe040", // buttons / halo
+    W:"#ffffff"  // eyes/highlight
   };
 
   var MARIO_IDLE = [
-    "...RRRRR....",
-    "..RRRRRRRR..",
-    "..HHHSSHS...",
-    ".HSHSSSHSS..",
-    ".HSHHSSSHSS.",
-    ".HHSSSSHHHH.",
-    "...SSSSSS...",
-    "..RBRRRBR...",
-    ".RRRBRBBRR..",
-    ".SSBBBBBBSS.",
-    ".SSBYBBYBSS.",
-    "...BBBBBB...",
-    "..BBB..BBB..",
-    "..HHH..HHH..",
-    ".HHHH..HHHH."
+    "....RRRRRR......",
+    "...RRRRRRRRRR...",
+    "...HHHSSWS......",
+    "..HSHSSSWSS.....",
+    "..HSHHSSSWSSS...",
+    "..HHSSSSHHHH....",
+    "....SSSSSSS.....",
+    "...BBRRRBB......",
+    "..BBBRRRBBB.....",
+    ".BBBBRRRBBBB....",
+    ".SSBRYRYRBSS....",
+    ".SSRRRRRRRSS....",
+    "...RRRRRRR......",
+    "..RRR...RRR.....",
+    "..HHH...HHH.....",
+    ".HHHH...HHHH...."
   ];
+
   var MARIO_WALK1 = [
-    "...RRRRR....",
-    "..RRRRRRRR..",
-    "..HHHSSHS...",
-    ".HSHSSSHSS..",
-    ".HSHHSSSHSS.",
-    ".HHSSSSHHHH.",
-    "...SSSSSS...",
-    "..RBRRRBR...",
-    ".RRBBBBBRR..",
-    ".SSBYBBYBSS.",
-    "...BBBBBB...",
-    "..BBB..BBB..",
-    ".HHH....HHH.",
-    ".HHH....HHH.",
-    "............"
+    "....RRRRRR......",
+    "...RRRRRRRRRR...",
+    "...HHHSSWS......",
+    "..HSHSSSWSS.....",
+    "..HSHHSSSWSSS...",
+    "..HHSSSSHHHH....",
+    "....SSSSSSS.....",
+    "...BBBRRBBB.....",
+    "..SSBRRRRBBSS...",
+    "..SSRYRRYRBSS...",
+    "....RRRRRRR.....",
+    "...RRRRRRRRR....",
+    "..RRR.....RRR...",
+    ".HHH.......HHH..",
+    ".HHH.......HHH..",
+    "................"
   ];
+
   var MARIO_WALK2 = [
-    "...RRRRR....",
-    "..RRRRRRRR..",
-    "..HHHSSHS...",
-    ".HSHSSSHSS..",
-    ".HSHHSSSHSS.",
-    ".HHSSSSHHHH.",
-    "...SSSSSS...",
-    "...RBRBBR...",
-    "..RRBBBBRR..",
-    "..SBYBBYBS..",
-    "...BBBBBB...",
-    "...BB..BB...",
-    "...HH..HH...",
-    "..HHH..HHH..",
-    "............"
+    "................",
+    "....RRRRRR......",
+    "...RRRRRRRRRR...",
+    "...HHHSSWS......",
+    "..HSHSSSWSS.....",
+    "..HSHHSSSWSSS...",
+    "..HHSSSSHHHH....",
+    "....SSSSSSS.....",
+    "....BBRRBB......",
+    "...BBRRRRBB.....",
+    "...SRYRYRBS.....",
+    "....RRRRRR......",
+    "....RR..RR......",
+    "...HHH..HHH.....",
+    "...HHH..HHH.....",
+    "................"
   ];
+
   var MARIO_JUMP = [
-    "...RRRRR.SS.",
-    "..RRRRRRRRS.",
-    "..HHHSSHS...",
-    ".HSHSSSHSS..",
-    ".HSHHSSSHSS.",
-    ".HHSSSSHHHH.",
-    "...SSSSSS...",
-    ".RRBRRRBRR..",
-    "SSBBBBBBB...",
-    "...BYBBYB...",
-    "..BBBBBBBB..",
-    ".HHH....HHH.",
-    ".HH......HH.",
-    "............",
-    "............"
+    "....RRRRRR..SS..",
+    "...RRRRRRRRRSS..",
+    "...HHHSSWS..BB..",
+    "..HSHSSSWSSBB...",
+    "..HSHHSSSWSSB...",
+    "..HHSSSSHHHH....",
+    "....SSSSSSS.....",
+    "..BBBRRRBBB.....",
+    ".SSBRRRRRB......",
+    ".SSRYRRYRR......",
+    "...RRRRRRRRR....",
+    "..RRRR...RRRR...",
+    ".HHH.......HHH..",
+    ".HH........HHH..",
+    "................",
+    "................"
   ];
+
   var MARIO_CLIMB1 = [
-    "...RRRRRR...",
-    "..RRRRRRRR..",
-    "..HHHHHHHH..",
-    ".SHHHHHHHHS.",
-    ".SSRRRRRRSS.",
-    "..RBBBBBB...",
-    "..RBBBBBB...",
-    "...BBBBBB...",
-    "..BBB..BBB..",
-    "..HHH...BB..",
-    "..HHH...HH..",
-    "........HH..",
-    "............",
-    "............",
-    "............"
+    "....RRRRRRRR....",
+    "...RRRRRRRRRR...",
+    "...HHHHHHHHHH...",
+    "..SHHHHHHHHHHS..",
+    "..SSBBBBBBBBSS..",
+    "...BRRRRRRR.....",
+    "...BRRRRRRR.....",
+    "....RRRRRRR.....",
+    "...RRR...RRR....",
+    "...HHH....RR....",
+    "...HHH....HHH...",
+    "..........HHH...",
+    "................",
+    "................",
+    "................",
+    "................"
   ];
+
   var MARIO_CLIMB2 = [
-    "...RRRRRR...",
-    "..RRRRRRRR..",
-    "..HHHHHHHH..",
-    ".SHHHHHHHHS.",
-    ".SSRRRRRRSS.",
-    "...BBBBBBR..",
-    "...BBBBBBR..",
-    "...BBBBBB...",
-    "..BBB..BBB..",
-    "..BB...HHH..",
-    "..HH...HHH..",
-    "..HH........",
-    "............",
-    "............",
-    "............"
+    "....RRRRRRRR....",
+    "...RRRRRRRRRR...",
+    "...HHHHHHHHHH...",
+    "..SHHHHHHHHHHS..",
+    "..SSBBBBBBBBSS..",
+    ".....RRRRRRRB...",
+    ".....RRRRRRRB...",
+    "....RRRRRRR.....",
+    "...RRR...RRR....",
+    "...RR....HHH....",
+    "..HHH....HHH....",
+    "..HHH...........",
+    "................",
+    "................",
+    "................",
+    "................"
   ];
+
   var MARIO_DEAD = [
-    "....YYYY....",
-    "...Y....Y...",
-    "....YYYY....",
-    "............",
-    "..RRRRRRRR..",
-    "..HHSSSSHH..",
-    "..RRRRRRRR..",
-    ".BBBBBBBBBB.",
-    ".HH..BB..HH.",
-    "............"
+    ".....YYYYYY.....",
+    "....Y......Y....",
+    ".....YYYYYY.....",
+    "................",
+    "...RRRRRRRRRR...",
+    "..HHSSSSSSSSHH..",
+    "..BBBBBBBBBBBB..",
+    ".RRRRRRRRRRRRRR.",
+    ".HHH...RR...HHH.",
+    "................"
   ];
 
+  var LIFE_ICON = [
+    "..RRRR..",
+    ".RRRRRR.",
+    ".HHSSWS.",
+    ".HSSSWSS",
+    "..SSSSS.",
+    ".BBRRBB.",
+    ".BBRRBB."
+  ];
+
+  // ==================== PAULINE (16x20 crisp arcade sprite) ====================
   var P_PAULINE = {
-    P:"#ff58d0", // pink dress
-    W:"#ffffff", // highlight/skin
-    O:"#ff9820", // hair
-    B:"#3838ff"  // shoes
+    P:"#ff50d0", // dress
+    L:"#ffa8f0", // dress highlight
+    W:"#ffffff", // skin / hem
+    O:"#ff9018", // hair
+    B:"#2838ff", // shoes
+    K:"#000000"  // eye
   };
+
   var PAULINE_1 = [
-    "..OOOOO.....",
-    ".OOOWWWO....",
-    ".OOWWWWW....",
-    "..OOWWW.....",
-    "...PPPP.....",
-    "..PPPPPP....",
-    ".WPPPPPPW...",
-    "..PPPPPP....",
-    ".PPPPPPPP...",
-    ".PPPPPPPP...",
-    ".PPWWWWPP...",
-    "...BBBB.....",
-    "..BB..BB...."
-  ];
-  var PAULINE_2 = [
-    "..OOOOO.....",
-    ".OOOWWWO..W.",
-    ".OOWWWWW.P..",
-    "..OOWWWPP...",
-    "...PPPP.....",
-    "..PPPPPP....",
-    ".WPPPPPP....",
-    "..PPPPPP....",
-    ".PPPPPPPP...",
-    ".PPPPPPPP...",
-    ".PPWWWWPP...",
-    "...BBBB.....",
-    "..BB..BB...."
+    "....OOOOOO......",
+    "...OOOOOOOO.....",
+    "..OOWWWWWOO.....",
+    ".OO.WWWWKW......",
+    "O...WWWWW.......",
+    ".....PPP........",
+    "....PPLPP.......",
+    "...PPPLPPP......",
+    "..WPPPLPPPW.....",
+    "....PPLPP.......",
+    "...PPPLPPP......",
+    "..PPPPLPPPP.....",
+    "..PPPPLPPPP.....",
+    ".PPPPPLPPPPP....",
+    ".PPWWWWWWWPP....",
+    "....BB..BB......",
+    "...BBB..BBB....."
   ];
 
-  // Draw Donkey Kong (procedural crisp pixel art ~36x30 centered at x, bottom at y)
+  var PAULINE_2 = [
+    "....OOOOOO...W..",
+    "...OOOOOOOO.W...",
+    "..OOWWWWWOO.P...",
+    ".OO.WWWWKW.PP...",
+    "O...WWWWWPP.....",
+    ".....PPPP.......",
+    "....PPLPP.......",
+    "...PPPLPP.......",
+    "..WPPPLPP.......",
+    "....PPLPP.......",
+    "...PPPLPPP......",
+    "..PPPPLPPPP.....",
+    "..PPPPLPPPP.....",
+    ".PPPPPLPPPPP....",
+    ".PPWWWWWWWPP....",
+    "....BB..BB......",
+    "...BBB..BBB....."
+  ];
+
+  // ==================== DONKEY KONG (38x30 sculpted gorilla matrices) ====================
+  var P_KONG = {
+    F:"#b82808", // main fur
+    D:"#701000", // shadow fur
+    L:"#e04818", // fur highlight
+    S:"#f8b890", // skin/snout/chest/feet
+    T:"#d88860", // skin shadow
+    W:"#ffffff", // eyes & teeth
+    K:"#000000"  // pupils/outlines
+  };
+
+  var KONG_IDLE = [
+    "..............LLLLLL..................",
+    "............LLFFFFFFLL................",
+    "...........LFFSSSSSSFFL...............",
+    "..........LFFSWSKKWSWFFL..............",
+    "..........FFSSWKKKKWSSFF..............",
+    "..........FFSSSSSSSSSSFF..............",
+    "..........FFSSKKKKKKSSFF..............",
+    "........LLFFSSTTTTTTSSFFLL............",
+    "......LLFFFFFSSSSSSSSFFFFFLL..........",
+    ".....LFFFFFFFSSSSSSSSFFFFFFFL.........",
+    "....LFFFFFFFFSSSTTTSSFFFFFFFFL........",
+    "...LFFFFFFFFFFSSTTSSFFFFFFFFFFL.......",
+    "..LFFFFFFDFFFFSSSSSSFFFFDFFFFFFL......",
+    "..FFFFFFDDFFFFSSSSSSFFFFDDFFFFFF......",
+    ".LFFFFFDD.FFFFSSSSSSFFFF.DDFFFFFL.....",
+    ".FFFFFFD..FFFFSSTTSSFFFF..DFFFFFF.....",
+    ".FFFFFFD..FFFFSSSSSSFFFF..DFFFFFF.....",
+    ".FFFFFF...FFFFTTTTTTFFFF...FFFFFF.....",
+    ".FFFFFF...DFFFFFFFFFFFFD...FFFFFF.....",
+    ".LFFFFF....DFFFFFFFFFFD....FFFFFL.....",
+    "..FFFFF....FFFFFFFFFFFF....FFFFF......",
+    "..SSFF.....FFFFFFDFFFFF.....FFSS......",
+    "..SSSS....FFFFFFF.FFFFFF....SSSS......",
+    "...SS....FFFFFFF...FFFFFF....SS.......",
+    "........FFFFFFF.....FFFFFF............",
+    ".......FFFFFFF.......FFFFFF...........",
+    "......FFFFFFF.........FFFFFF..........",
+    ".....SSSSSSSD.........DSSSSSSS........",
+    "....SSKSSKSS...........SSKSSKSS.......",
+    "....TTTTTTTT...........TTTTTTTT......."
+  ];
+
+  var KONG_THUMPL = [
+    "..SSSS........LLLLLL..................",
+    ".SSFFSS.....LLFFFFFFLL................",
+    ".FFFFFF....LFFSSSSSSFFL...............",
+    ".FFFFFF...LFFSSKKKKSSFFL..............",
+    ".FFFFFF...FFSWKSSSSKWSFF..............",
+    "..FFFFF...FFSSSSSSSSSSFF..............",
+    "..FFFFFF..FFSWWKKKKWWSFF..............",
+    "...FFFFFFLFFSWWWWWWWWSFFLL............",
+    "....FFFFFFFFFSSSSSSSSFFFFFLL..........",
+    ".....FFFFFFFFSSSSSSSSFFFFFFFL.........",
+    "......FFFFFFFSSSTTTSSFFFFFFFFL........",
+    ".......FFFFFFFSSTTSSFFFFFFFFFFL.......",
+    "........FDFFFFSSSSSSFFFFDFFFFFFL......",
+    "........DDFFFFSSSSSSFFFFDDFFFFFF......",
+    ".........DFFFFSSSSSSFFFF.DDFFFFFL.....",
+    "..........FFFFSSSTTTSSFF..DFFFFFF.....",
+    "..........FFFFSSSTTTSSFF..DFFFFFF.....",
+    "..........FFFFTTTTTTFFFF...FFFFFF.....",
+    "..........DFFFFFFFFFFFFD..SSFFFFF.....",
+    "...........DFFFFFFFFFFD..SSSSFFFF.....",
+    "...........FFFFFFFFFFFF...SSFFFF......",
+    "...........FFFFFFDFFFFF...............",
+    "..........FFFFFFF.FFFFFF..............",
+    ".........FFFFFFF...FFFFFF.............",
+    "........FFFFFFF.....FFFFFF............",
+    ".......FFFFFFF.......FFFFFF...........",
+    "......FFFFFFF.........FFFFFF..........",
+    ".....SSSSSSSD.........DSSSSSSS........",
+    "....SSKSSKSS...........SSKSSKSS.......",
+    "....TTTTTTTT...........TTTTTTTT......."
+  ];
+
+  var KONG_ROAR = [
+    "..............LLLLLL..................",
+    "............LLFFFFFFLL................",
+    "...........LFFSSSSSSFFL...............",
+    "..........LFFSWSKKWSWFFL..............",
+    "..........FFSSWKKKKWSSFF..............",
+    "..........FFSSSSSSSSSSFF..............",
+    "..........FFSWKWKWKWWSFF..............",
+    "........LLFFSWKWKWKWWSFFLL............",
+    "......LLFFFFFSSSSSSSSFFFFFLL..........",
+    ".....LFFFFFFFSSSSSSSSFFFFFFFL.........",
+    "....LFFFFFFFFSSSTTTSSFFFFFFFFL........",
+    "...LFFFFFFFFFFSSTTSSFFFFFFFFFFL.......",
+    "..LFFFFFFDFFFFSSSSSSFFFFDFFFFFFL......",
+    "..FFFFFFDDFFFFSSSSSSFFFFDDFFFFFF......",
+    ".LFFFFFDD.FFFFSSSSSSFFFF.DDFFFFFL.....",
+    ".FFFFFFD..FFFFSSTTSSFFFF..DFFFFFF.....",
+    ".FFFFFF...FFFFSSSSSSFFFF...FFFFFF.....",
+    ".FFFFFF...FFFFTTTTTTFFFF...FFFFFF.....",
+    ".LFFFFF...DFFFFFFFFFFFFD...FFFFFL.....",
+    "..FFFFF....DFFFFFFFFFFD....FFFFF......",
+    "..SSFF.....FFFFFFFFFFFF.....FFSS......",
+    "..SSSS....FFFFFFFDFFFFFF....SSSS......",
+    "...SS....FFFFFFF...FFFFFF....SS.......",
+    "........FFFFFFF.....FFFFFF............",
+    ".......FFFFFFF.......FFFFFF...........",
+    "......FFFFFFF.........FFFFFF..........",
+    ".....DFFFFFF...........FFFFFFD........",
+    ".....SSSSSSSD.........DSSSSSSS........",
+    "....SSKSSKSS...........SSKSSKSS.......",
+    "....TTTTTTTT...........TTTTTTTT......."
+  ];
+
+  var KONG_CLIMB1 = [
+    "...SSSS...............................",
+    "..SSFFSS......LLLLLL..................",
+    "..FFFFFF....LLFFFFFFLL................",
+    "..FFFFFF...LFFFFFFFFFFL...............",
+    "...FFFFF..LFFFFFFFFFFFFL..............",
+    "...FFFFFF.FFFFFFFFFFFFFF..............",
+    "....FFFFFFFFFFFFFFFFFFFFLL............",
+    ".....FFFFFFFFFFFFFFFFFFFFFFL..........",
+    "......FFFFFFFFFFFFFFFFFFFFFFL.........",
+    ".......FFFFFFFFFFFFFFFFFFFFFFL........",
+    ".......FFFFFFFFFFFFFFFFFFFFFFFL.......",
+    ".......FFFFFFFDDDFFFFFFFFFFPPLP.......",
+    ".......FFFFFFDDDDDFFFFFFFPPPLPPW......",
+    ".......FFFFFFFDDDFFFFFFFPPPPLPPWW.....",
+    ".......FFFFFFFFFFFFFFFFFPPPPLPPW......",
+    ".......FFFFFFFFFFFFFFFF.BBPPLPP.......",
+    "........FFFFFFFFFFFFFF..BB.FFF........",
+    "........FFFFFFFFFFFFF......FFF........",
+    "........FFFFFFFDFFFFF......SSSS.......",
+    ".......FFFFFFF..FFFFFF......SS........",
+    "......FFFFFFF....FFFFFF...............",
+    ".....FFFFFFF......FFFFFF..............",
+    ".....SSSSSS........FFFFFF.............",
+    ".....TTTTTT........FFFFFF.............",
+    "....................SSSSSS............",
+    "....................TTTTTT............"
+  ];
+
+  var KONG_CLIMB2 = [
+    "......................................",
+    "..............LLLLLL......SSSS........",
+    "............LLFFFFFFLL...SSFFSS.......",
+    "...........LFFFFFFFFFFL..FFFFFF.......",
+    "..........LFFFFFFFFFFFFL.FFFFFF.......",
+    "..........FFFFFFFFFFFFFF.FFFFF........",
+    "........LLFFFFFFFFFFFFFFFFFFFF........",
+    "......LLFFFFFFFFFFFFFFFFFFFFF.........",
+    ".....LFFFFFFFFFFFFFFFFFFFFFF..........",
+    "....LFFFFFFFFFFFFFFFFFFFFFF...........",
+    "...LFFFFFFFFFFFFFFFFFFFFFFF...........",
+    "...FFFFFFFFFFFFFFFFFFFFFFFPPLP........",
+    "...FFFFFFFDDDDDFFFFFFFFFFPPPLPPW......",
+    "...FFFFFFFFDDDFFFFFFFFFFPPPPLPPWW.....",
+    "...FFFFFFFFFFFFFFFFFFFFFPPPPLPPW......",
+    "....FFFFFFFFFFFFFFFFFFF.BBPPLPP.......",
+    "....FFFF.FFFFFFFFFFFFF..BB............",
+    "....SSSS..FFFFFFFFFFF.................",
+    ".....SS...FFFFFFFDFFFF................",
+    "..........FFFFFF..FFFFFF..............",
+    ".........FFFFFF....FFFFFF.............",
+    "........FFFFFF......FFFFFF............",
+    "........FFFFFF......SSSSSS............",
+    "........FFFFFF......TTTTTT............",
+    "........SSSSSS........................",
+    "........TTTTTT........................"
+  ];
+
+  var P_KONG_MINI = {
+    F:"#ff7818", D:"#c04000", S:"#ffd088", W:"#ffffff", K:"#000000"
+  };
+  var KONG_MINI = [
+    ".......FFFFFF.......",
+    ".....FFSSSSSSFF.....",
+    "....FFSWKWWKWSFF....",
+    "....FFSSSSSSSSFF....",
+    "..FFFFSWKWKWWSFFFF..",
+    ".FFFFFFSSSSSSFFFFFF.",
+    "FFFFFFFSSSSSSFFFFFFF",
+    "FFF.FFFFSSSSFFFF.FFF",
+    "FFF.FFFFSSSSFFFF.FFF",
+    "FFF..FFFFFFFFFF..FFF",
+    "SSS...FFFFFFFF...SSS",
+    ".S...FFFF..FFFF...S.",
+    "....FFFF....FFFF....",
+    "...SSSS......SSSS..."
+  ];
+
+  // ==================== BARRELS (12x12 crisp pixel matrices) ====================
+  var P_BARREL = {
+    B:"#e88820", L:"#ffd880", D:"#883000", K:"#301000"
+  };
+  var P_BARREL_BLUE = {
+    B:"#2050ff", L:"#88e0ff", D:"#102090", K:"#ffffff"
+  };
+
+  var BARREL_F0 = [
+    "...LLLLLL...",
+    ".LLBBBBBBLL.",
+    ".LBBDDDDDBB.",
+    "LBBDBBBBDBBL",
+    "LBBLBBBBBBBL",
+    "LBBBBKBBBBBL",
+    "LBBBBBKBBBBL",
+    "LBBBBBBBDBBL",
+    "LBBDBBBBDBBL",
+    ".BBDDDDDBBB.",
+    ".DDBBBBBDDD.",
+    "...DDDDDD..."
+  ];
+  var BARREL_F1 = [
+    "...LLLLLL...",
+    ".LLBBBBBBLL.",
+    ".LBBDDDDDBB.",
+    "LBBDBBBBDBBL",
+    "LBBBBKBBBBBL",
+    "LBBBLBBBBKBL",
+    "LBBBBBBBBDBL",
+    "LBBBBKBBBBBL",
+    "LBBDBBBBDBBL",
+    ".BBDDDDDBBB.",
+    ".DDBBBBBDDD.",
+    "...DDDDDD..."
+  ];
+  var BARREL_TUMBLE = [
+    ".LLBBBBBBBBLL.",
+    "LBBDBBBBBBDDBL",
+    "LBBDBLLLLBDDBL",
+    "LBBDBBBBBBDDBL",
+    "LBBDBKBBKBDDBL",
+    "LBBDBBBBBBDDBL",
+    "LBBDBBBBBBDDBL",
+    "DBBDBBBBBBDDBD",
+    ".DDBBBBBBBBDD."
+  ];
+
+  // ==================== FIREBALL (14x14 crisp animated flame) ====================
+  var P_FIRE = {
+    R:"#ff2808", O:"#ff8010", Y:"#ffe820", W:"#ffffff", K:"#000000"
+  };
+  var P_FIRE_BLUE = {
+    R:"#1848ff", O:"#3890ff", Y:"#90f0ff", W:"#ffffff", K:"#000000"
+  };
+
+  var FIRE_1 = [
+    "......R.......",
+    ".....RR...R...",
+    "....ROR..RR...",
+    "...ROOORROR...",
+    "..ROOYYOOOR...",
+    ".ROOYYYYOOOR..",
+    ".ROYWKYYWKYOR.",
+    "ROOYWKYYWKYOR.",
+    "ROOYYYYYYYYOR.",
+    "ROOOYYYYYYOOR.",
+    ".ROOOOOOOOOOR.",
+    "..RRRRRRRRRR..",
+    "...RRR..RRR..."
+  ];
+  var FIRE_2 = [
+    "....R.........",
+    "...RR...R.....",
+    "...ROR..RR....",
+    "..ROOORRORR...",
+    ".ROOYYOOOR....",
+    ".ROOYYYYOOOR..",
+    "ROOYWKYYWKYOR.",
+    "ROOYWKYYWKYOR.",
+    "ROOYYYYYYYYOR.",
+    ".ROOYYYYYYOOR.",
+    ".ROOOOOOOOOOR.",
+    "..RRRRRRRRRR..",
+    "....RR..RR...."
+  ];
+
+  // ==================== HAMMER, PRIZES, PIE, SPRING ====================
+  var P_HAM = { R:"#c02018", L:"#ff6850", W:"#ffffff", H:"#f8c888", D:"#986830" };
+  var HAMMER_PICKUP = [
+    "..RRRRRR..",
+    ".RLWWWRRR.",
+    "RRLLRRRRRR",
+    "RRRRRRRRRR",
+    ".RRRRRRRR.",
+    "..RRHHRR..",
+    "....HD....",
+    "....HD....",
+    "....HD....",
+    "....HD....",
+    "....HD...."
+  ];
+
+  var P_PRIZE = { P:"#ff50d0", L:"#ffb8f8", W:"#ffffff", B:"#3058ff" };
+  var PRIZE_UMBRELLA = [
+    "....PPPP....",
+    "..PPLWWLPP..",
+    ".PPPLWWLPPP.",
+    "PPPPLWWLPPPP",
+    "P..P.WW.P..P",
+    ".....W......",
+    ".....W......",
+    ".....W......",
+    ".....W......",
+    "...W.W......",
+    "....WW......"
+  ];
+  var PRIZE_PURSE = [
+    "...WWWWWW...",
+    "..W......W..",
+    ".PPPPPPPPPP.",
+    "PPPLLLLLLPPP",
+    "PPPPWWWWPPPP",
+    "PPPPWWWWPPPP",
+    "PPPPPPPPPPPP",
+    ".PPPPPPPPPP."
+  ];
+  var PRIZE_HAT = [
+    "....WWWW....",
+    "...WWWWWW...",
+    "..WWWWWWWW..",
+    "..PPPPPPPP..",
+    ".WWWWWWWWWW.",
+    "WWWWWWWWWWWW",
+    ".BBBBBBBBBB."
+  ];
+
+  var P_PIE = { W:"#ffffff", G:"#c8d4e0", D:"#687888", K:"#303840" };
+  var PIE_SPR = [
+    "....WWWW....",
+    "..WWWWWWWW..",
+    ".WGGGGGGGGW.",
+    "GGGGGGGGGGGG",
+    "GGGGGGGGGGGG",
+    "DDDDDDDDDDDD",
+    ".KKKKKKKKKK."
+  ];
+
+  var P_SPRING = { C:"#40e8ff", W:"#ffffff", B:"#1880b8" };
+  var SPRING_COILED = [
+    ".CCWWWWWWCC.",
+    "CCBBBBBBBBCC",
+    "..CCWWWWCC..",
+    ".CCBBBBBBCC.",
+    ".CCWWWWWWCC.",
+    "CCBBBBBBBBCC"
+  ];
+  var SPRING_OPEN = [
+    ".CCWWWWWWCC.",
+    "..BBBBBBBB..",
+    "....CCCC....",
+    "..CCWWWWCC..",
+    "....BBBB....",
+    "..CCWWWWCC..",
+    "....BBBB....",
+    ".CCWWWWWWCC.",
+    "CCBBBBBBBBCC"
+  ];
+
   function drawKong(ctx, x, y, pose, tick, orangeMini){
     var cx = Math.round(x);
     var by = Math.round(y);
-    var fur = orangeMini ? "#ff7818" : "#b82808";
-    var dark = orangeMini ? "#c84800" : "#781400";
-    var skin = orangeMini ? "#ffd088" : "#f8b890";
-    var white = "#ffffff";
-    var black = "#000000";
-
     if (orangeMini) {
-      // Compact "HOW HIGH CAN YOU GET?" Kong (24x20)
-      var mx = cx - 12, my = by - 20;
-      ctx.fillStyle = fur;
-      ctx.fillRect(mx + 6, my + 0, 12, 6);
-      ctx.fillRect(mx + 2, my + 5, 20, 11);
-      ctx.fillRect(mx + 0, my + 7, 4, 8);
-      ctx.fillRect(mx + 20, my + 7, 4, 8);
-      ctx.fillRect(mx + 3, my + 16, 6, 4);
-      ctx.fillRect(mx + 15, my + 16, 6, 4);
-      ctx.fillStyle = skin;
-      ctx.fillRect(mx + 7, my + 2, 10, 6);
-      ctx.fillRect(mx + 6, my + 9, 12, 6);
-      ctx.fillRect(mx + 2, my + 18, 6, 2);
-      ctx.fillRect(mx + 16, my + 18, 6, 2);
-      ctx.fillStyle = white;
-      ctx.fillRect(mx + 8, my + 5, 8, 3);
-      ctx.fillStyle = black;
-      ctx.fillRect(mx + 9, my + 3, 2, 1);
-      ctx.fillRect(mx + 13, my + 3, 2, 1);
-      ctx.fillRect(mx + 10, my + 6, 1, 1);
-      ctx.fillRect(mx + 13, my + 6, 1, 1);
+      drawGrid(ctx, KONG_MINI, P_KONG_MINI, cx - 10, by - 14, false);
       return;
     }
-
     ctx.save();
     if (pose === "tumble") {
-      // Upside-down tumbling Kong for 100m victory
-      ctx.translate(cx, by - 16);
+      ctx.translate(cx, by - 15);
       ctx.scale(1, -1);
-      cx = 0; by = 16;
-    }
-
-    var lx = cx - 18;
-    var ty = by - 30;
-
-    if (pose === "climb1" || pose === "climb2") {
-      // Back view climbing ladder carrying Pauline
-      var upL = pose === "climb1" ? -3 : 2;
-      var upR = pose === "climb1" ? 2 : -3;
-      ctx.fillStyle = fur;
-      ctx.fillRect(lx + 11, ty + 2, 14, 10); // head
-      ctx.fillRect(lx + 6, ty + 10, 24, 14); // back
-      // arms
-      ctx.fillRect(lx + 1, ty + 6 + upL, 7, 10);
-      ctx.fillRect(lx + 28, ty + 6 + upR, 7, 10);
-      // legs
-      ctx.fillRect(lx + 6, ty + 22 + upR, 8, 7);
-      ctx.fillRect(lx + 22, ty + 22 + upL, 8, 7);
-      ctx.fillStyle = skin;
-      ctx.fillRect(lx + 6, ty + 27 + upR, 8, 3);
-      ctx.fillRect(lx + 22, ty + 27 + upL, 8, 3);
-      // Pauline tucked under right arm
-      ctx.fillStyle = "#ff58d0";
-      ctx.fillRect(lx + 24, ty + 12, 10, 7);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(lx + 31, ty + 13, 4, 4);
-      ctx.fillStyle = "#3838ff";
-      ctx.fillRect(lx + 23, ty + 16, 4, 4);
+      drawGrid(ctx, KONG_ROAR, P_KONG, -19, -15, false);
       ctx.restore();
       return;
     }
-
-    // Standard front-facing / roaring / barrel-throwing Kong
-    // Legs
-    ctx.fillStyle = fur;
-    ctx.fillRect(lx + 4, ty + 20, 10, 8);
-    ctx.fillRect(lx + 22, ty + 20, 10, 8);
-    ctx.fillStyle = skin;
-    ctx.fillRect(lx + 2, ty + 27, 11, 3);
-    ctx.fillRect(lx + 23, ty + 27, 11, 3);
-
-    // Torso
-    ctx.fillStyle = fur;
-    ctx.fillRect(lx + 6, ty + 9, 24, 15);
-    ctx.fillStyle = dark;
-    ctx.fillRect(lx + 8, ty + 22, 20, 2);
-    // Chest
-    ctx.fillStyle = skin;
-    ctx.fillRect(lx + 11, ty + 13, 14, 9);
-    ctx.fillStyle = fur;
-    ctx.fillRect(lx + 17, ty + 13, 2, 4);
-
-    // Head
-    ctx.fillStyle = fur;
-    ctx.fillRect(lx + 10, ty + 0, 16, 11);
-    ctx.fillRect(lx + 8, ty + 3, 20, 7);
-    // Face
-    ctx.fillStyle = skin;
-    ctx.fillRect(lx + 11, ty + 2, 14, 9);
-    // Eyes
-    ctx.fillStyle = white;
-    ctx.fillRect(lx + 13, ty + 3, 4, 3);
-    ctx.fillRect(lx + 19, ty + 3, 4, 3);
-    ctx.fillStyle = black;
-    ctx.fillRect(lx + 14, ty + 4, 2, 2);
-    ctx.fillRect(lx + 20, ty + 4, 2, 2);
-    // Mouth / grin
-    if (pose === "roar" || pose === "thumpL" || pose === "thumpR" || pose === "grin") {
-      ctx.fillStyle = white;
-      ctx.fillRect(lx + 12, ty + 7, 12, 3);
-      ctx.fillStyle = black;
-      ctx.fillRect(lx + 14, ty + 8, 2, 1);
-      ctx.fillRect(lx + 17, ty + 8, 2, 1);
-      ctx.fillRect(lx + 20, ty + 8, 2, 1);
-    } else {
-      ctx.fillStyle = dark;
-      ctx.fillRect(lx + 13, ty + 8, 10, 2);
+    if (pose === "climb1") {
+      drawGrid(ctx, KONG_CLIMB1, P_KONG, cx - 19, by - 26, false);
+      ctx.restore();
+      return;
     }
-
-    // Arms based on pose
-    ctx.fillStyle = fur;
+    if (pose === "climb2") {
+      drawGrid(ctx, KONG_CLIMB2, P_KONG, cx - 19, by - 26, false);
+      ctx.restore();
+      return;
+    }
     if (pose === "thumpL") {
-      ctx.fillRect(lx + 0, ty + 4, 7, 10); // left arm raised
-      ctx.fillRect(lx + 28, ty + 10, 7, 11); // right arm on chest
-      ctx.fillStyle = skin;
-      ctx.fillRect(lx + 1, ty + 2, 5, 3);
-      ctx.fillRect(lx + 21, ty + 15, 6, 4);
+      drawGrid(ctx, KONG_THUMPL, P_KONG, cx - 19, by - 30, false);
     } else if (pose === "thumpR") {
-      ctx.fillRect(lx + 1, ty + 10, 7, 11); // left arm on chest
-      ctx.fillRect(lx + 29, ty + 4, 7, 10); // right arm raised
-      ctx.fillStyle = skin;
-      ctx.fillRect(lx + 9, ty + 15, 6, 4);
-      ctx.fillRect(lx + 30, ty + 2, 5, 3);
+      drawGrid(ctx, KONG_THUMPL, P_KONG, cx - 19, by - 30, true);
+    } else if (pose === "roar" || pose === "grin") {
+      drawGrid(ctx, KONG_ROAR, P_KONG, cx - 19, by - 30, false);
     } else if (pose === "grab") {
-      ctx.fillRect(lx + 0, ty + 11, 8, 11);
-      ctx.fillRect(lx + 26, ty + 11, 8, 10);
-      drawBarrel(ctx, lx + 3, ty + 18, 0, false, false);
+      drawGrid(ctx, KONG_IDLE, P_KONG, cx - 19, by - 30, false);
+      drawBarrel(ctx, cx - 17, by - 11, 0, false, false);
     } else if (pose === "roll") {
-      ctx.fillRect(lx + 2, ty + 11, 7, 10);
-      ctx.fillRect(lx + 28, ty + 12, 8, 10);
-      drawBarrel(ctx, lx + 32, ty + 22, 1, false, false);
+      drawGrid(ctx, KONG_IDLE, P_KONG, cx - 19, by - 30, false);
+      drawBarrel(ctx, cx + 17, by - 8, 1, false, false);
     } else if (pose === "dropBlue") {
-      ctx.fillRect(lx + 1, ty + 11, 7, 11);
-      ctx.fillRect(lx + 28, ty + 11, 7, 11);
-      drawBarrel(ctx, cx, ty + 22, 0, true, true);
+      drawGrid(ctx, KONG_ROAR, P_KONG, cx - 19, by - 30, false);
+      drawBarrel(ctx, cx, by - 8, 0, true, true);
     } else {
-      // Idle arms resting
-      ctx.fillRect(lx + 1, ty + 10, 7, 13);
-      ctx.fillRect(lx + 28, ty + 10, 7, 13);
-      ctx.fillStyle = skin;
-      ctx.fillRect(lx + 1, ty + 21, 5, 3);
-      ctx.fillRect(lx + 30, ty + 21, 5, 3);
+      drawGrid(ctx, KONG_IDLE, P_KONG, cx - 19, by - 30, false);
     }
-
     ctx.restore();
   }
 
   function drawMario(ctx, m, tick){
-    var x = Math.round(m.x) - 6;
-    var y = Math.round(m.y) - 15;
+    var x = Math.round(m.x) - 8;
+    var y = Math.round(m.y) - 16;
     if (!m.alive) {
-      if (m.deathTimer < 160) {
+      if (m.deathTimer < 150) {
         var rot = Math.floor(m.deathTimer / 8) % 4;
         ctx.save();
-        ctx.translate(Math.round(m.x), Math.round(m.y) - 7);
+        ctx.translate(Math.round(m.x), Math.round(m.y) - 8);
         ctx.rotate(rot * Math.PI / 2);
-        drawGrid(ctx, MARIO_IDLE, P_MARIO, -6, -8, false);
+        drawGrid(ctx, MARIO_IDLE, P_MARIO, -8, -8, false);
         ctx.restore();
       } else {
         drawGrid(ctx, MARIO_DEAD, P_MARIO, x, Math.round(m.y) - 10, false);
@@ -435,43 +717,36 @@
     } else if (m.airborne) {
       spr = MARIO_JUMP;
     } else if (m.moving) {
-      spr = (Math.floor(m.anim / 4) % 2 === 0) ? MARIO_WALK1 : MARIO_WALK2;
+      var step = Math.floor(m.anim / 4) % 3;
+      spr = step === 0 ? MARIO_WALK1 : (step === 1 ? MARIO_IDLE : MARIO_WALK2);
     }
     drawGrid(ctx, spr, P_MARIO, x, y, flip);
 
-    // Hammer overlay when active
     if (m.hammerTimer > 0) {
       var swingDown = (Math.floor(m.hammerTimer / 8) % 2 === 0);
       var flash = (m.hammerTimer < 120 && Math.floor(m.hammerTimer / 6) % 2 === 0);
-      var headCol = flash ? "#ffd840" : "#b82018";
-      var handleCol = "#f8c890";
+      var hPal = flash ? { R:"#ffe040", L:"#ffffff", W:"#ffffff", H:"#f8c888", D:"#986830" } : P_HAM;
       if (swingDown) {
-        var hx = flip ? (Math.round(m.x) - 16) : (Math.round(m.x) + 6);
-        var hy = Math.round(m.y) - 11;
-        ctx.fillStyle = handleCol;
-        ctx.fillRect(flip ? hx + 6 : hx - 2, hy + 3, 6, 2);
-        ctx.fillStyle = headCol;
-        ctx.fillRect(hx, hy, 8, 8);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(hx + 2, hy + 1, 2, 2);
+        var hx = flip ? (Math.round(m.x) - 18) : (Math.round(m.x) + 8);
+        var hy = Math.round(m.y) - 12;
+        ctx.fillStyle = hPal.H;
+        ctx.fillRect(flip ? hx + 8 : hx - 4, hy + 4, 5, 2);
+        ctx.fillStyle = hPal.R;
+        ctx.fillRect(hx + 1, hy, 8, 8);
+        ctx.fillRect(hx, hy + 1, 10, 6);
+        ctx.fillStyle = hPal.W;
+        ctx.fillRect(hx + 2, hy + 1, 3, 2);
       } else {
-        var ux = Math.round(m.x) - 4;
-        var uy = Math.round(m.y) - 24;
-        ctx.fillStyle = handleCol;
-        ctx.fillRect(ux + 3, uy + 7, 2, 5);
-        ctx.fillStyle = headCol;
-        ctx.fillRect(ux, uy, 9, 7);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(ux + 2, uy + 1, 2, 2);
+        drawGrid(ctx, HAMMER_PICKUP, hPal, Math.round(m.x) - 5, Math.round(m.y) - 27, false);
       }
     }
   }
 
   function drawPauline(ctx, x, y, tick, showHelp){
     var spr = (Math.floor(tick / 20) % 2 === 0) ? PAULINE_1 : PAULINE_2;
-    drawGrid(ctx, spr, P_PAULINE, Math.round(x) - 6, Math.round(y) - 13, false);
+    drawGrid(ctx, spr, P_PAULINE, Math.round(x) - 8, Math.round(y) - 17, false);
     if (showHelp) {
-      drawText(ctx, "HELP!", Math.round(x) + 10, Math.round(y) - 18, "#40e8ff", 1);
+      drawText(ctx, "HELP!", Math.round(x) + 10, Math.round(y) - 20, "#40e8ff", 1);
     }
   }
 
@@ -485,6 +760,8 @@
     ctx.fillRect(cx + 2, cy + 5, 8, 2);
     ctx.fillRect(cx + 4, cy + 7, 4, 2);
     ctx.fillRect(cx + 5, cy + 9, 2, 1);
+    ctx.fillStyle = "#ffb8f0";
+    ctx.fillRect(cx + 2, cy + 1, 2, 2);
     if (broken) {
       ctx.fillStyle = "#000000";
       ctx.fillRect(cx + 5, cy + 1, 2, 3);
@@ -494,44 +771,13 @@
   }
 
   function drawBarrel(ctx, x, y, frame, blue, tumbling){
-    var cx = Math.round(x);
-    var cy = Math.round(y);
-    var body = blue ? "#2858ff" : "#e88820";
-    var rim = blue ? "#80d8ff" : "#ffd080";
-    var band = blue ? "#ffffff" : "#883000";
+    var pal = blue ? P_BARREL_BLUE : P_BARREL;
     if (tumbling) {
-      ctx.fillStyle = body;
-      ctx.fillRect(cx - 7, cy - 5, 14, 10);
-      ctx.fillStyle = rim;
-      ctx.fillRect(cx - 7, cy - 4, 14, 1);
-      ctx.fillRect(cx - 7, cy + 3, 14, 1);
-      ctx.fillStyle = band;
-      ctx.fillRect(cx - 3, cy - 5, 2, 10);
-      ctx.fillRect(cx + 1, cy - 5, 2, 10);
+      drawGrid(ctx, BARREL_TUMBLE, pal, Math.round(x) - 7, Math.round(y) - 5, (frame % 2) === 1);
       return;
     }
-    ctx.fillStyle = body;
-    ctx.fillRect(cx - 5, cy - 6, 10, 12);
-    ctx.fillRect(cx - 6, cy - 4, 12, 8);
-    ctx.fillStyle = rim;
-    ctx.fillRect(cx - 4, cy - 5, 8, 1);
-    ctx.fillRect(cx - 4, cy + 4, 8, 1);
-    // Rotating stave dots
-    ctx.fillStyle = band;
-    var f = frame % 4;
-    if (f === 0) {
-      ctx.fillRect(cx - 3, cy - 2, 2, 2);
-      ctx.fillRect(cx + 1, cy + 1, 2, 2);
-    } else if (f === 1) {
-      ctx.fillRect(cx - 1, cy - 3, 2, 2);
-      ctx.fillRect(cx - 1, cy + 1, 2, 2);
-    } else if (f === 2) {
-      ctx.fillRect(cx + 1, cy - 2, 2, 2);
-      ctx.fillRect(cx - 3, cy + 1, 2, 2);
-    } else {
-      ctx.fillRect(cx - 3, cy - 1, 2, 2);
-      ctx.fillRect(cx + 1, cy - 1, 2, 2);
-    }
+    var spr = (frame % 2 === 0) ? BARREL_F0 : BARREL_F1;
+    drawGrid(ctx, spr, pal, Math.round(x) - 6, Math.round(y) - 6, (frame % 4) >= 2);
   }
 
   function drawStackedBarrels(ctx, x, y){
@@ -540,12 +786,13 @@
         var bx = x + col * 11;
         var by = y - row * 16;
         ctx.fillStyle = "#e88820";
-        ctx.fillRect(bx, by - 15, 9, 15);
-        ctx.fillStyle = "#ffd080";
-        ctx.fillRect(bx + 1, by - 15, 2, 15);
+        ctx.fillRect(bx + 1, by - 15, 8, 15);
+        ctx.fillRect(bx, by - 13, 10, 11);
+        ctx.fillStyle = "#ffd880";
+        ctx.fillRect(bx + 2, by - 15, 2, 15);
         ctx.fillStyle = "#883000";
-        ctx.fillRect(bx, by - 12, 9, 2);
-        ctx.fillRect(bx, by - 4, 9, 2);
+        ctx.fillRect(bx, by - 12, 10, 2);
+        ctx.fillRect(bx, by - 4, 10, 2);
       }
     }
   }
@@ -553,129 +800,61 @@
   function drawOilDrum(ctx, x, y, lit, tick){
     var lx = Math.round(x) - 8;
     var by = Math.round(y);
-    ctx.fillStyle = "#1840d8";
+    ctx.fillStyle = "#1438d0";
     ctx.fillRect(lx, by - 16, 16, 16);
-    ctx.fillStyle = "#60c0ff";
-    ctx.fillRect(lx, by - 15, 16, 1);
-    ctx.fillRect(lx, by - 2, 16, 1);
+    ctx.fillStyle = "#3878ff";
+    ctx.fillRect(lx + 1, by - 15, 3, 14);
+    ctx.fillStyle = "#78d0ff";
+    ctx.fillRect(lx, by - 16, 16, 2);
+    ctx.fillRect(lx, by - 2, 16, 2);
+    ctx.fillStyle = "#081868";
+    ctx.fillRect(lx + 13, by - 14, 3, 12);
     drawText(ctx, "OIL", lx + 1, by - 11, "#ffffff", 1);
     if (lit) {
-      var f = Math.floor(tick / 6) % 2;
-      ctx.fillStyle = "#ff3010";
-      ctx.fillRect(lx + 2, by - 23 - f, 12, 7 + f);
-      ctx.fillRect(lx + 4, by - 26 + f, 8, 4);
-      ctx.fillStyle = "#ffd820";
-      ctx.fillRect(lx + 4, by - 21 - f, 8, 5 + f);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(lx + 6, by - 19, 4, 3);
+      var spr = (Math.floor(tick / 6) % 2 === 0) ? FIRE_1 : FIRE_2;
+      drawGrid(ctx, spr, P_FIRE, lx + 1, by - 28, false);
     }
   }
 
   function drawFireball(ctx, x, y, vulnerable, tick, dir){
-    var cx = Math.round(x);
-    var cy = Math.round(y);
-    var f = Math.floor(tick / 6) % 2;
-    var outer = vulnerable ? "#2860ff" : "#ff3810";
-    var inner = vulnerable ? "#80e8ff" : "#ffd820";
-    ctx.fillStyle = outer;
-    ctx.fillRect(cx - 5, cy - 11, 10, 10);
-    ctx.fillRect(cx - 6, cy - 9, 12, 6);
-    // Flame tips
-    ctx.fillRect(cx - 4 + f, cy - 14, 3, 3);
-    ctx.fillRect(cx + 1 - f, cy - 13, 3, 2);
-    ctx.fillStyle = inner;
-    ctx.fillRect(cx - 4, cy - 9, 8, 6);
-    // Eyes
-    ctx.fillStyle = "#ffffff";
-    var ex = dir >= 0 ? 1 : -1;
-    ctx.fillRect(cx - 3 + ex, cy - 8, 2, 3);
-    ctx.fillRect(cx + 1 + ex, cy - 8, 2, 3);
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(cx - 2 + ex, cy - 7, 1, 2);
-    ctx.fillRect(cx + 2 + ex, cy - 7, 1, 2);
+    var spr = (Math.floor(tick / 6) % 2 === 0) ? FIRE_1 : FIRE_2;
+    var pal = vulnerable ? P_FIRE_BLUE : P_FIRE;
+    drawGrid(ctx, spr, pal, Math.round(x) - 7, Math.round(y) - 13, dir < 0);
   }
 
   function drawPie(ctx, x, y){
-    var cx = Math.round(x);
-    var by = Math.round(y);
-    ctx.fillStyle = "#c8d0d8";
-    ctx.fillRect(cx - 6, by - 6, 12, 6);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(cx - 4, by - 8, 8, 3);
-    ctx.fillStyle = "#687888";
-    ctx.fillRect(cx - 6, by - 2, 12, 2);
+    drawGrid(ctx, PIE_SPR, P_PIE, Math.round(x) - 6, Math.round(y) - 7, false);
   }
 
   function drawSpring(ctx, x, y, coiled){
-    var cx = Math.round(x);
-    var cy = Math.round(y);
-    ctx.fillStyle = "#40e8ff";
     if (coiled) {
-      ctx.fillRect(cx - 5, cy - 9, 10, 2);
-      ctx.fillRect(cx - 4, cy - 6, 8, 2);
-      ctx.fillRect(cx - 5, cy - 3, 10, 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(cx - 3, cy - 8, 6, 1);
-      ctx.fillRect(cx - 3, cy - 5, 6, 1);
+      drawGrid(ctx, SPRING_COILED, P_SPRING, Math.round(x) - 6, Math.round(y) - 6, false);
     } else {
-      ctx.fillRect(cx - 5, cy - 13, 10, 2);
-      ctx.fillRect(cx - 3, cy - 10, 6, 2);
-      ctx.fillRect(cx - 5, cy - 7, 10, 2);
-      ctx.fillRect(cx - 3, cy - 4, 6, 2);
-      ctx.fillRect(cx - 5, cy - 1, 10, 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(cx - 2, cy - 12, 4, 1);
+      drawGrid(ctx, SPRING_OPEN, P_SPRING, Math.round(x) - 6, Math.round(y) - 9, false);
     }
   }
 
   function drawHammerPickup(ctx, x, y){
-    var cx = Math.round(x);
-    var cy = Math.round(y);
-    ctx.fillStyle = "#b82018";
-    ctx.fillRect(cx - 5, cy - 8, 10, 6);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(cx - 3, cy - 7, 2, 2);
-    ctx.fillStyle = "#f8c890";
-    ctx.fillRect(cx - 1, cy - 2, 2, 6);
+    drawGrid(ctx, HAMMER_PICKUP, P_HAM, Math.round(x) - 5, Math.round(y) - 8, false);
   }
 
   function drawPrize(ctx, x, y, kind){
-    var cx = Math.round(x);
-    var by = Math.round(y);
-    if (kind === "umbrella") {
-      ctx.fillStyle = "#ff58d0";
-      ctx.fillRect(cx - 6, by - 11, 12, 4);
-      ctx.fillRect(cx - 4, by - 13, 8, 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(cx - 2, by - 11, 4, 3);
-      ctx.fillRect(cx, by - 7, 1, 6);
-      ctx.fillRect(cx - 2, by - 1, 3, 1);
-    } else if (kind === "purse") {
-      ctx.fillStyle = "#ff58d0";
-      ctx.fillRect(cx - 5, by - 8, 10, 8);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(cx - 3, by - 10, 6, 2);
-      ctx.fillRect(cx - 1, by - 6, 2, 2);
-    } else {
-      // hat
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(cx - 6, by - 4, 12, 3);
-      ctx.fillRect(cx - 4, by - 8, 8, 4);
-      ctx.fillStyle = "#ff58d0";
-      ctx.fillRect(cx - 4, by - 5, 8, 1);
-    }
+    if (kind === "umbrella") drawGrid(ctx, PRIZE_UMBRELLA, P_PRIZE, Math.round(x) - 6, Math.round(y) - 11, false);
+    else if (kind === "purse") drawGrid(ctx, PRIZE_PURSE, P_PRIZE, Math.round(x) - 6, Math.round(y) - 8, false);
+    else drawGrid(ctx, PRIZE_HAT, P_PRIZE, Math.round(x) - 6, Math.round(y) - 7, false);
   }
 
   function drawRivet(ctx, x, y){
     var cx = Math.round(x);
     var ty = Math.round(y);
-    ctx.fillStyle = "#ffd820";
+    ctx.fillStyle = "#ffe020";
     ctx.fillRect(cx - 3, ty, 6, 8);
-    ctx.fillStyle = "#40e8ff";
+    ctx.fillStyle = "#ff9810";
+    ctx.fillRect(cx + 1, ty + 1, 2, 7);
+    ctx.fillStyle = "#50f0ff";
     ctx.fillRect(cx - 4, ty - 1, 8, 2);
   }
 
-  // Draw a truss girder segment (sloped or flat)
   function drawGirderSegment(ctx, x1, x2, yFn, style, rivets){
     var topCol, botCol, diagCol;
     if (style === "blue") {
@@ -683,12 +862,11 @@
     } else if (style === "conveyor") {
       topCol = "#e88020"; botCol = "#984008"; diagCol = "#ffd080";
     } else {
-      topCol = "#e82860"; botCol = "#981038"; diagCol = "#ff7898";
+      topCol = "#e82060"; botCol = "#900c38"; diagCol = "#ff7098";
     }
     var startX = Math.max(0, Math.floor(x1));
     var endX = Math.min(224, Math.ceil(x2));
     for (var px = startX; px < endX; px++) {
-      // Skip removed rivet gaps on 100m
       if (rivets) {
         var skip = false;
         for (var i = 0; i < rivets.length; i++) {
@@ -705,7 +883,6 @@
       ctx.fillRect(px, gy, 1, 2);
       ctx.fillStyle = botCol;
       ctx.fillRect(px, gy + 6, 1, 2);
-      // Truss / rivet pattern
       if (style === "blue") {
         ctx.fillStyle = topCol;
         ctx.fillRect(px, gy + 2, 1, 4);
@@ -733,8 +910,9 @@
     var cx = Math.round(x);
     var cy = Math.round(y) + 4;
     ctx.fillStyle = "#b0a0e0";
-    ctx.fillRect(cx - 5, cy - 5, 10, 10);
-    ctx.fillStyle = "#403070";
+    ctx.fillRect(cx - 4, cy - 5, 8, 10);
+    ctx.fillRect(cx - 5, cy - 4, 10, 8);
+    ctx.fillStyle = "#382868";
     ctx.fillRect(cx - 3, cy - 3, 6, 6);
     var ang = ((tick * (dir >= 0 ? 1 : -1)) >> 2) & 3;
     ctx.fillStyle = "#ff4060";
@@ -750,7 +928,6 @@
     var yb = Math.round(yBot);
     ctx.fillStyle = color || "#40e8ff";
     if (broken) {
-      // Top stub + bottom stub with clear gap in middle
       var stubT = yt + 7;
       var stubB = yb - 9;
       ctx.fillRect(lx, yt, 1, stubT - yt);
@@ -776,23 +953,14 @@
     drawText(ctx, sc, 10, 11, "#ffffff", 1);
     drawText(ctx, hi, 88, 11, "#ffffff", 1);
 
-    // Level indicator
     var lv = "L=" + String(state.level).padStart(2, "0");
     drawText(ctx, lv, 174, 22, "#3868ff", 1);
 
-    // Life icons (remaining extra lives)
     var livesShow = Math.max(0, Math.min(5, state.lives - 1));
     for (var i = 0; i < livesShow; i++) {
-      var lx = 10 + i * 9;
-      ctx.fillStyle = "#ff2838";
-      ctx.fillRect(lx + 1, 22, 5, 2);
-      ctx.fillStyle = "#fcbcb0";
-      ctx.fillRect(lx + 1, 24, 5, 2);
-      ctx.fillStyle = "#2850ff";
-      ctx.fillRect(lx, 26, 7, 3);
+      drawGrid(ctx, LIFE_ICON, P_MARIO, 10 + i * 10, 21, false);
     }
 
-    // Bonus box during play
     if (state.showBonus) {
       var bx = 170, by = 34;
       var boxCol = state.board === 4 ? "#ffd820" : (state.board === 2 ? "#e88020" : "#40e8ff");
@@ -809,24 +977,22 @@
   }
 
   function drawTitleLogo(ctx, tick){
-    // Hand-drawn retro arcade title banner (no trademarks)
-    ctx.fillStyle = "#182880";
-    ctx.fillRect(14, 42, 196, 48);
+    ctx.fillStyle = "#102070";
+    ctx.fillRect(14, 40, 196, 50);
     ctx.strokeStyle = "#40e8ff";
     ctx.lineWidth = 2;
-    ctx.strokeRect(14, 42, 196, 48);
+    ctx.strokeRect(14, 40, 196, 50);
     ctx.strokeStyle = "#ff4060";
     ctx.lineWidth = 1;
-    ctx.strokeRect(17, 45, 190, 42);
+    ctx.strokeRect(17, 43, 190, 44);
 
-    drawTextCentered(ctx, "DONKEY", 50, "#ff4060", 2);
-    drawTextCentered(ctx, "DONKEY", 49, "#ffd820", 2);
-    drawTextCentered(ctx, "KONG", 70, "#40e8ff", 2);
-    drawTextCentered(ctx, "KONG", 69, "#ffffff", 2);
+    drawTextCentered(ctx, "DONKEY", 49, "#ff3040", 2);
+    drawTextCentered(ctx, "DONKEY", 48, "#ffd820", 2);
+    drawTextCentered(ctx, "KONG", 69, "#40e8ff", 2);
+    drawTextCentered(ctx, "KONG", 68, "#ffffff", 2);
 
-    // Classic Kong pose beneath logo
     var pose = (Math.floor(tick / 20) % 2 === 0) ? "thumpL" : "thumpR";
-    drawKong(ctx, 112, 134, pose, tick, false);
+    drawKong(ctx, 112, 136, pose, tick, false);
   }
 
   global.ART = {

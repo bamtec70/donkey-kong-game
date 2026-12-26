@@ -567,7 +567,7 @@
         m.y -= 0.68;
         m.anim++;
         m.moving = true;
-        if (m.anim % 14 === 0 && state.mode === "PLAYING") global.SFX.playWalk(m.anim % 28 === 0);
+        if (m.anim % 14 === 0 && state.mode === "PLAYING") global.SFX.playClimb(m.anim % 28 === 0);
         if (m.y <= lad.yTop) {
           m.y = lad.yTop;
           m.onLadder = false;
@@ -577,7 +577,7 @@
         m.y += 0.68;
         m.anim++;
         m.moving = true;
-        if (m.anim % 14 === 0 && state.mode === "PLAYING") global.SFX.playWalk(m.anim % 28 === 0);
+        if (m.anim % 14 === 0 && state.mode === "PLAYING") global.SFX.playClimb(m.anim % 28 === 0);
         if (m.y >= lad.yBot) {
           m.y = lad.yBot;
           m.onLadder = false;
